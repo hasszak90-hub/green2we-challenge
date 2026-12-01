@@ -1,4 +1,8 @@
+# ==========================================================================
+# Blocage temporaire de l'indexation (URL de test / préproduction)
+# Pour réouvrir le référencement : remplacer « Disallow: / » par « Allow: / »
+# ==========================================================================
 User-agent: *
-Allow: /
+Disallow: /
 
 Sitemap: https://www.green2wechallenge.com/sitemap.xml
