@@ -1,0 +1,15 @@
+# Archives et fichiers générés
+site-netlify.zip
+
+# Sauvegardes locales
+logo-ancien.svg
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Outils
+.vscode/
+node_modules/
+.vercel/

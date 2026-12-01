@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Green 2we Challenge — page « Nos secteurs d’activités »
+   Complète styles.css : jetons, en-tête, pied de page et animations.
+   Sommaire
+     01. En-tête de page (dégradé + cercles)
+     02. Grille des secteurs et cartes
+     03. Responsive
+   ========================================================================== */
+
+/* ==========================================================================
+   01. EN-TÊTE DE PAGE
+   Même dégradé bleu → teal et cercles concentriques que l’accueil.
+   ========================================================================== */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 92px) 0;
+  background:
+    radial-gradient(820px 480px at 88% -12%, rgba(13, 148, 136, 0.16), transparent 62%),
+    radial-gradient(700px 420px at 0% 0%, rgba(30, 58, 138, 0.1), transparent 60%),
+    linear-gradient(135deg, #eaf3ff 0%, #ffffff 48%, #e9fbf7 100%);
+  border-bottom: 1px solid var(--line);
+}
+
+.page-hero__rings {
+  position: absolute;
+  top: 50%;
+  right: clamp(-180px, -9vw, -60px);
+  width: clamp(420px, 44vw, 660px);
+  aspect-ratio: 1;
+  opacity: 0.7;
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+.page-hero__rings svg {
+  width: 100%;
+  height: 100%;
+}
+
+.page-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+}
+
+.page-hero h1 {
+  margin: 16px 0 18px;
+}
+
+.page-hero__lead {
+  max-width: 56ch;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   02. GRILLE DES SECTEURS ET CARTES
+   ========================================================================== */
+.sectors-main {
+  padding: var(--section) 0;
+}
+
+.sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sector-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 32px 32px 40px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  transition: transform 250ms var(--ease-out), box-shadow 250ms ease, border-color 250ms ease;
+}
+
+.sector-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 44px -20px rgba(30, 58, 138, 0.25);
+  border-color: #bae6fd;
+}
+
+.sector-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  color: var(--blue-900);
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: 14px;
+}
+
+.sector-card__icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.sector-card h2 {
+  font-weight: 800;
+  font-variation-settings: "wght" 800;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--blue-900);
+}
+
+.sector-card p {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   03. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 900px) {
+  .page-hero__rings {
+    right: -30%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 720px) {
+  .page-hero {
+    padding: 44px 0 52px;
+  }
+
+  .sectors-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sector-card {
+    padding: 24px;
+  }
+}

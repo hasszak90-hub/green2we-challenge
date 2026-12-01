@@ -1,0 +1,12 @@
+# ==========================================================================
+# Green 2we Challenge Consulting — configuration Netlify
+# ==========================================================================
+
+[build]
+  publish = "."
+
+# Toute URL inconnue renvoie la page 404 personnalisée (code HTTP 404).
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404

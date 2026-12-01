@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Green 2we Challenge — scripts partagés
+   Chargé par index.html, interventions.html et secteurs.html (defer).
+   Contient : reveal, menu mobile, retour en haut.
+   ========================================================================== */
+
+/* --- 1. Reveal au scroll --------------------------------------------------- */
+(function () {
+  var root = document.documentElement;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealables = Array.prototype.slice.call(
+    document.querySelectorAll('.reveal, [data-stagger]')
+  );
+
+  function revealAll() {
+    revealables.forEach(function (element) {
+      element.classList.add('is-visible');
+    });
+  }
+
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealAll();
+  } else {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) {
+          return;
+        }
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+    revealables.forEach(function (element) {
+      observer.observe(element);
+    });
+  }
+
+  root.classList.add('js');
+})();
+
+/* --- 2. Menu mobile (burger + tiroir) ------------------------------------- */
+(function () {
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobile-menu');
+  var overlay = document.getElementById('mobile-overlay');
+  var closeBtn = document.getElementById('mobile-close');
+
+  if (!burger || !menu || !overlay) {
+    return;
+  }
+
+  function openMenu() {
+    menu.classList.add('is-open');
+    overlay.classList.add('is-open');
+    menu.removeAttribute('inert');
+    menu.setAttribute('aria-hidden', 'false');
+    burger.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    if (closeBtn) {
+      closeBtn.focus();
+    }
+  }
+
+  function closeMenu() {
+    if (!menu.classList.contains('is-open')) {
+      return;
+    }
+    menu.classList.remove('is-open');
+    overlay.classList.remove('is-open');
+    menu.setAttribute('inert', '');
+    menu.setAttribute('aria-hidden', 'true');
+    burger.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    burger.focus();
+  }
+
+  burger.addEventListener('click', openMenu);
+  overlay.addEventListener('click', closeMenu);
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closeMenu);
+  }
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') {
+      closeMenu();
+    }
+  });
+
+  menu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.querySelectorAll('.mobile-accordion').forEach(function (accordion) {
+    var toggle = accordion.querySelector('.mobile-accordion__btn');
+    if (!toggle) {
+      return;
+    }
+    toggle.addEventListener('click', function () {
+      var active = accordion.classList.toggle('is-active');
+      toggle.setAttribute('aria-expanded', active ? 'true' : 'false');
+    });
+  });
+
+  var desktop = window.matchMedia('(min-width: 981px)');
+  if (desktop.addEventListener) {
+    desktop.addEventListener('change', function (event) {
+      if (event.matches) {
+        closeMenu();
+      }
+    });
+  }
+})();
+
+/* --- 3. Bouton retour en haut --------------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var backToTopBtn = document.getElementById('backToTop');
+  if (!backToTopBtn) {
+    return;
+  }
+
+  function toggleBackToTop() {
+    var scrollPos = window.scrollY || window.pageYOffset || document.documentElement.scrollTop;
+    if (scrollPos > 150) {
+      backToTopBtn.classList.add('is-visible');
+    } else {
+      backToTopBtn.classList.remove('is-visible');
+    }
+  }
+
+  toggleBackToTop();
+  setTimeout(toggleBackToTop, 100);
+  setTimeout(toggleBackToTop, 300);
+  setTimeout(toggleBackToTop, 800);
+
+  window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  window.addEventListener('resize', toggleBackToTop, { passive: true });
+
+  backToTopBtn.addEventListener('click', function (event) {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+/* --- 5. Fallback des images distantes (remplace l'attribut onerror) -------- */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.service-card__media img').forEach(function (img) {
+    function hideBrokenImage() {
+      img.remove();
+    }
+    if (img.complete && img.naturalWidth === 0) {
+      hideBrokenImage();
+      return;
+    }
+    img.addEventListener('error', hideBrokenImage);
+  });
+});
