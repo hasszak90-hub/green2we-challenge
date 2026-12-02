@@ -1,7 +1,7 @@
 /* ==========================================================================
    Green 2we Challenge — scripts partagés
    Chargé par index.html, interventions.html et secteurs.html (defer).
-   Contient : reveal, menu mobile, retour en haut.
+   Contient : reveal, menu mobile, retour en haut, carrousel du hero.
    ========================================================================== */
 
 /* --- 1. Reveal au scroll --------------------------------------------------- */
@@ -155,3 +155,75 @@ document.addEventListener('DOMContentLoaded', function () {
     img.addEventListener('error', hideBrokenImage);
   });
 });
+
+
+/* --- 6. Carrousel du hero (fondu enchaîné automatique) -------------------- */
+(function () {
+  var carousel = document.querySelector('.hero__carousel');
+  if (!carousel) {
+    return;
+  }
+
+  var images = carousel.querySelectorAll('.hero__carousel-img');
+  if (images.length < 2) {
+    return;
+  }
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var index = 0;
+  var timer = null;
+
+  function show(next) {
+    images.forEach(function (img, i) {
+      img.classList.toggle('is-active', i === next);
+    });
+  }
+
+  function start() {
+    stop();
+    timer = window.setInterval(function () {
+      index = (index + 1) % images.length;
+      show(index);
+    }, 5000);
+  }
+
+  function stop() {
+    if (timer !== null) {
+      window.clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  // Mouvement réduit : la première image reste affichée, pas de défilement.
+  if (reduceMotion.matches) {
+    show(0);
+    return;
+  }
+
+  show(0);
+  start();
+
+  var onMotionChange = function (event) {
+    if (event.matches) {
+      stop();
+      show(0);
+    } else {
+      start();
+    }
+  };
+
+  if (typeof reduceMotion.addEventListener === 'function') {
+    reduceMotion.addEventListener('change', onMotionChange);
+  } else if (typeof reduceMotion.addListener === 'function') {
+    reduceMotion.addListener(onMotionChange);
+  }
+
+  // Pause lorsque l'onglet n'est pas visible (économie de ressources).
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      stop();
+    } else if (!reduceMotion.matches) {
+      start();
+    }
+  });
+})();
