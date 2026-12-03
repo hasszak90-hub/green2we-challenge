@@ -661,6 +661,8 @@ address {
 .hero__badge-top {
   display: inline-flex;
   align-items: center;
+  /* Largeur identique FR / EN (100 % sur petits écrans) */
+  min-width: min(39rem, 100%);
   max-width: 100%;
   margin-bottom: 24px;
   padding: 8px 20px;
