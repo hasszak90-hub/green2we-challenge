@@ -771,15 +771,13 @@ address {
 }
 
 .hero__bg-img.is-active {
-  opacity: 0.85;
+  opacity: 0.7;
 }
 
-/* Scénario B — mobile : carrousel pleine largeur, fondu du bas vers le haut */
+/* Scénario B — mobile : image de fond désactivée (design clair d'origine) */
 @media (max-width: 980px) {
   .hero__bg-carousel {
-    width: 100%;
-    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 72%);
-    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.35) 45%, rgba(0, 0, 0, 0) 72%);
+    display: none !important;
   }
 }
 
