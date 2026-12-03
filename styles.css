@@ -834,16 +834,19 @@ address {
   }
 
   .hero__actions .btn--primary {
-    background: #ffffff;
-    border-color: #ffffff;
-    color: var(--blue-900);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    /* Verre dépoli : fond translucide + flou + bordure blanche */
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #ffffff;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 300ms ease;
   }
 
   .hero__actions .btn--primary:hover {
-    background: #f8fafc;
-    border-color: #f8fafc;
-    color: var(--blue-900);
+    background: rgba(255, 255, 255, 0.25);
+    border-color: rgba(255, 255, 255, 0.6);
   }
 }
 
