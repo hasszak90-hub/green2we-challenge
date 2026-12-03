@@ -1502,21 +1502,18 @@ address {
   animation: hero-up 800ms var(--ease-out) 150ms both;
 }
 
-/* Révélation des sections au scroll */
-.js .reveal {
+/* Révélation des sections au scroll.
+   Le fond de la section reste peint : seuls ses contenus sont animés,
+   ce qui évite une bande blanche entre deux sections sombres. */
+.js .reveal > *:not(.domains__waves):not(.page-hero__rings):not(.hero__bg-carousel):not(.hero__rings) {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1),
               transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Sécurité clavier : un contenu déjà focalisé ne doit jamais rester invisible */
-.js .reveal:focus-within {
+.js .reveal.is-visible > *:not(.domains__waves):not(.page-hero__rings):not(.hero__bg-carousel):not(.hero__rings),
+.js .reveal:focus-within > *:not(.domains__waves):not(.page-hero__rings):not(.hero__bg-carousel):not(.hero__rings) {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1715,6 +1712,7 @@ address {
 
   /* Sécurité : aucun contenu ne doit rester masqué sans mouvement */
   .js .reveal,
+  .js .reveal > *,
   .js [data-stagger] .stagger-item {
     opacity: 1 !important;
     transform: none !important;
