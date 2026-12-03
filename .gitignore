@@ -16,3 +16,6 @@ desktop.ini
 .vscode/
 node_modules/
 .vercel/
+# Variantes de travail du logo (non déployées)
+assets/logo 2.svg
+assets/logo1.svg
