@@ -808,13 +808,32 @@ address {
     z-index: 2;
   }
 
+  /* Badge (sur-titre) : plus grand, plus lisible sur la photo */
   .hero .hero__badge-top {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 24px;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-radius: 50px;
   }
 
   .hero .hero__badge-top .eyebrow {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
     color: #ffffff;
+  }
+
+  .hero .hero__badge-top .eyebrow::before {
+    width: 24px;
+    height: 2px;
+    margin-right: 12px;
+    background: #4ade80;
   }
 
   .hero h1 {
