@@ -159,12 +159,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* --- 6. Carrousel du hero (fondu enchaîné automatique) -------------------- */
 (function () {
-  var carousel = document.querySelector('.hero__carousel');
+  // Scénario B : carrousel d'arrière-plan (.hero__bg-carousel).
+  // Le sélecteur d'origine reste en secours pour pouvoir revenir en arrière.
+  var carousel = document.querySelector('.hero__bg-carousel') ||
+                 document.querySelector('.hero__carousel');
   if (!carousel) {
     return;
   }
 
-  var images = carousel.querySelectorAll('.hero__carousel-img');
+  var images = carousel.querySelectorAll('.hero__bg-img, .hero__carousel-img');
   if (images.length < 2) {
     return;
   }
