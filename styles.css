@@ -771,7 +771,7 @@ address {
   opacity: 0;
   transition: opacity 1.5s ease-in-out;
   /* Éclaircit, ravive les couleurs et le contraste des photos */
-  filter: brightness(1.4) saturate(1.3) contrast(1.1);
+  filter: brightness(1.6) saturate(1.3) contrast(1.1);
 }
 
 .hero__bg-img.is-active {
