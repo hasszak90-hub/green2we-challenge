@@ -1055,10 +1055,18 @@ address {
 
 .logo-marquee__lead {
   grid-column: 8 / span 5;
-  font-size: 1.1rem;
+  margin-top: 8px;
+  padding-left: 20px;
+  font-size: 1.15rem;
   font-weight: 500;
   line-height: 1.6;
-  color: var(--ink);
+  color: var(--ink-2);
+  border-left: 4px solid var(--green-500);
+}
+
+.logo-marquee__lead strong {
+  color: var(--blue-900);
+  font-weight: 700;
 }
 
 .references__badge-top {
