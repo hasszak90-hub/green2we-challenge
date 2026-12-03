@@ -395,7 +395,7 @@ address {
 }
 
 .brand img {
-  width: 40px;
+  width: 64px;
   height: auto;
 }
 
@@ -1539,7 +1539,7 @@ address {
   }
 
   .brand img {
-    width: 34px;
+    width: 48px;
   }
 
   .brand__name {
