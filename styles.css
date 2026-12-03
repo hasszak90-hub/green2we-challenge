@@ -812,7 +812,7 @@ address {
   .hero .hero__badge-top {
     display: inline-flex;
     align-items: center;
-    padding: 10px 24px;
+    padding: 10px 20px;
     margin-bottom: 24px;
     background: rgba(255, 255, 255, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -823,9 +823,10 @@ address {
 
   .hero .hero__badge-top .eyebrow {
     margin-bottom: 0;
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
     color: #ffffff;
   }
 
