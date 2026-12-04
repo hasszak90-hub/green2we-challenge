@@ -80,7 +80,17 @@
         </ul>
       </nav>
 
-      <a href="../confidentialite.html" class="lang-switch" aria-label="Passer en français">FR</a>
+      <details class="lang-picker">
+        <summary class="lang-picker__btn" aria-label="Choose language">
+          <svg class="lang-picker__globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.4 2.5 3.6 5.6 3.6 9s-1.2 6.5-3.6 9c-2.4-2.5-3.6-5.6-3.6-9s1.2-6.5 3.6-9z"/></svg>
+          <span class="lang-picker__code">EN</span>
+          <svg class="lang-picker__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <ul class="lang-picker__menu">
+              <li><a href="../confidentialite.html" hreflang="fr" lang="fr">Français</a></li>
+              <li><a href="confidentialite.html" hreflang="en" lang="en" class="is-active" aria-current="true">English</a></li>
+        </ul>
+      </details>
       <a class="btn btn--green btn--sm header__cta" href="index.html#contact">Have a project in mind?</a>
 
       <button class="burger" id="burger" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false">
