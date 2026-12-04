@@ -1215,7 +1215,8 @@ address {
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: linear-gradient(135deg, #dbeafe 0%, #ecfeff 55%, #cffafe 100%);
+  /* Réserve la place pendant le chargement de l'image (aucun décalage) */
+  background: var(--bg);
 }
 
 .service-card__fallback {
