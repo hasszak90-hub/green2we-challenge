@@ -550,35 +550,6 @@ address {
 }
 
 /* Language switcher */
-.lang-switch {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  padding: 8px;
-  font-family: var(--font-head);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--blue-900);
-  background: transparent !important;
-  border: none !important;
-  transition: color 200ms ease;
-}
-
-.lang-switch:hover {
-  background: transparent !important;
-  color: var(--green-700);
-  text-decoration: underline;
-}
-
-.lang-switch:focus-visible {
-  outline: 2px solid var(--blue-700);
-  outline-offset: 2px;
-}
 
 /* Sélecteur de langue : globe + code + menu (native <details>) */
 .lang-picker {
@@ -1455,8 +1426,6 @@ address {
 .logo-marquee__item:hover img {
   transform: scale(1.08);
 }
-
-
 
 @media (max-width: 1080px) {
   .logo-marquee__intro,
