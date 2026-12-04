@@ -1772,6 +1772,10 @@ address {
     min-height: 60px;
   }
 
+  .brand {
+    gap: 8px;
+  }
+
   .brand img {
     width: 44px;
   }
