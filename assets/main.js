@@ -244,10 +244,22 @@ document.addEventListener('DOMContentLoaded', function () {
 
   pickers.forEach(function (picker) {
     if (canHover) {
-      picker.addEventListener('mouseleave', function () {
-        if (picker.open) {
-          picker.open = false;
+      var closeTimer = null;
+
+      picker.addEventListener('mouseenter', function () {
+        if (closeTimer !== null) {
+          window.clearTimeout(closeTimer);
+          closeTimer = null;
         }
+      });
+
+      picker.addEventListener('mouseleave', function () {
+        closeTimer = window.setTimeout(function () {
+          closeTimer = null;
+          if (picker.open) {
+            picker.open = false;
+          }
+        }, 250);
       });
     }
 

@@ -629,6 +629,16 @@ address {
   transition: background-color 200ms ease, color 200ms ease;
 }
 
+/* Pont invisible : la souris ne "sort" plus entre le bouton et le menu */
+.lang-picker__menu::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 10px;
+}
+
 .lang-picker__menu a:hover,
 .lang-picker__menu a:focus-visible {
   background: var(--blue-50);
