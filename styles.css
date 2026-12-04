@@ -646,11 +646,24 @@ address {
   color: var(--green-600);
 }
 
-/* Mobile : pastille compacte (globe et chevron masqués) */
+/* Mobile : sélecteur compact mais identifiable (globe + code + chevron) */
 @media (max-width: 560px) {
-  .lang-picker__globe,
+  .lang-picker__btn {
+    gap: 4px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+  }
+
+  .lang-picker__globe {
+    width: 14px;
+    height: 14px;
+  }
+
   .lang-picker__chevron {
-    display: none;
+    width: 10px;
+    height: 10px;
   }
 }
 
