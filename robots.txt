@@ -1,3 +1,8 @@
-﻿User-agent: *
-Disallow: /
+# ==========================================================================
+# Site en préparation — exploration ouverte pour les tests SEO
+# (avant la mise en production, vérifier que le domaine final est actif)
+# ==========================================================================
+User-agent: *
+Allow: /
+
 Sitemap: https://www.green2wechallenge.com/sitemap.xml
