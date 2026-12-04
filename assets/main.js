@@ -230,3 +230,43 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   });
 })();
+
+
+/* --- 7. Sélecteur de langue : fermeture automatique ----------------------- */
+(function () {
+  var pickers = document.querySelectorAll('.lang-picker');
+  if (!pickers.length) {
+    return;
+  }
+
+  // Sur un pointeur fin (souris/trackpad), on ferme dès que le curseur sort.
+  var canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  pickers.forEach(function (picker) {
+    if (canHover) {
+      picker.addEventListener('mouseleave', function () {
+        if (picker.open) {
+          picker.open = false;
+        }
+      });
+    }
+
+    // Fermeture au clic en dehors du sélecteur
+    document.addEventListener('click', function (event) {
+      if (picker.open && !picker.contains(event.target)) {
+        picker.open = false;
+      }
+    });
+
+    // Fermeture avec la touche Échap (focus rendu au déclencheur)
+    picker.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && picker.open) {
+        picker.open = false;
+        var summary = picker.querySelector('summary');
+        if (summary) {
+          summary.focus();
+        }
+      }
+    });
+  });
+})();
