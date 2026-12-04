@@ -80,3 +80,15 @@ La page `404.html` est servie automatiquement par Vercel avec un statut **404**.
 - **Contenu** : le formulaire de contact a été remplacé par trois cartes
   (e-mail, téléphone, LinkedIn, WhatsApp) ; la politique de confidentialité
   mentionne ces canaux.
+
+## Mise en production — à faire le jour J
+
+1. **Retirer `"cleanUrls": true` de `vercel.json`** : les `canonical`, `hreflang` et le
+   `sitemap` utilisent des URLs `.html` ; sans `cleanUrls`, elles répondent **200**
+   directement (avec, elles passeraient par une redirection 308).
+   Pendant les tests, `cleanUrls` reste utile : les URLs courtes (`/en`, `/interventions`)
+   continuent de fonctionner pour les testeurs, sans impact SEO puisque `robots.txt` bloque
+   l'exploration.
+2. Passer `robots.txt` de `Disallow: /` à `Allow: /`.
+3. Brancher le domaine `www.green2wechallenge.com` sur l'hébergeur.
+4. Soumettre `sitemap.xml` dans la Search Console.
