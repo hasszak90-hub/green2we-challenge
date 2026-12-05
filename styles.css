@@ -2525,3 +2525,208 @@ body.menu-open {
   font-size: 0.8125rem;
   color: var(--ink-3);
 }
+
+/* ==========================================================================
+   ACCOMPAGNEMENT — processus en cartes connectées
+   ========================================================================== */
+.process {
+  padding: var(--section) 0;
+  color: var(--white);
+  background-color: var(--blue-900);
+  background-image:
+    radial-gradient(560px 320px at 8% 0%, rgba(13, 148, 136, 0.3), transparent 62%),
+    radial-gradient(620px 380px at 94% 110%, rgba(56, 189, 248, 0.3), transparent 62%);
+}
+
+.process__head {
+  max-width: 780px;
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.process .about__badge-top {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.process .about__badge-top .eyebrow {
+  color: #ffffff;
+}
+
+.process h2 {
+  color: #ffffff;
+}
+
+.process__intro {
+  max-width: 62ch;
+  margin-top: 14px;
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+
+.process__flow {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 1fr;
+  grid-template-areas:
+    "decision branch start"
+    ".        grant  .";
+  gap: 24px 44px;
+  align-items: center;
+}
+
+.process-card {
+  position: relative;
+  padding: 20px 22px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 18px 40px -28px rgba(2, 6, 23, 0.9);
+}
+
+.process-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+  color: var(--blue-900);
+  letter-spacing: -0.01em;
+}
+
+.process-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.process-card__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin-bottom: 12px;
+  font-family: var(--font-head);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--white);
+  border-radius: 50%;
+}
+
+.process-card--decision {
+  grid-area: decision;
+  border-color: var(--teal-600);
+}
+
+.process-card--decision .process-card__num {
+  background: var(--teal-600);
+}
+
+.process__branch {
+  position: relative;
+  grid-area: branch;
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px dashed rgba(34, 197, 94, 0.55);
+  border-radius: var(--radius-card);
+}
+
+.process-card--auth {
+  border-color: var(--green-700);
+}
+
+.process-card--auth .process-card__num {
+  background: var(--green-700);
+}
+
+.process-card--grant {
+  grid-area: grant;
+  background: #fffdf5;
+  border: 1px dashed var(--gold-500);
+}
+
+.process-card--grant h3 {
+  color: var(--gold-700);
+}
+
+.process-card--grant p {
+  color: #4a3a12;
+}
+
+.process-card--grant .process-card__num {
+  background: var(--gold-500);
+  color: #3f2f0a;
+}
+
+.process-card--start {
+  grid-area: start;
+  border-color: rgba(30, 58, 138, 0.25);
+}
+
+.process-card--start .process-card__num {
+  background: var(--blue-900);
+}
+
+/* Connecteurs (ordinateur uniquement) */
+@media (min-width: 1024px) {
+  .process-card--decision::after,
+  .process__branch::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  .process-card--decision::after {
+    right: -44px;
+  }
+
+  .process__branch::after {
+    right: -44px;
+  }
+}
+
+/* Ruban « Depuis » */
+.process__ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(28px, 3.5vw, 44px);
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.process__since {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--blue-900);
+  background: var(--white);
+  border-radius: 50px;
+}
+
+.process__ribbon-text {
+  font-size: 0.9375rem;
+  color: #cbd5e1;
+}
+
+/* Mobile : empilement, connecteurs masqués */
+@media (max-width: 900px) {
+  .process__flow {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "decision"
+      "branch"
+      "grant"
+      "start";
+    gap: 16px;
+  }
+}
