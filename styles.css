@@ -2688,34 +2688,64 @@ body.menu-open {
   }
 }
 
-/* Ruban « Depuis » */
-.process__ribbon {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
+/* Arc « accompagnement » (sans pastille) */
+.process__bracket {
+  position: relative;
+  height: 76px;
   margin-top: clamp(28px, 3.5vw, 44px);
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-left: 2px solid rgba(255, 255, 255, 0.28);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0 0 6px 6px;
 }
 
-.process__since {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 14px;
-  font-family: var(--font-head);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--blue-900);
-  background: var(--white);
-  border-radius: 50px;
+.process__bracket::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-bottom: 9px solid rgba(255, 255, 255, 0.28);
 }
 
-.process__ribbon-text {
+.process__bracket-text {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  max-width: 92%;
+  padding: 0 10px;
   font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: center;
   color: #cbd5e1;
+}
+
+@media (max-width: 900px) {
+  .process__bracket {
+    height: auto;
+    margin-top: 24px;
+    padding-top: 16px;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0;
+  }
+
+  .process__bracket::after {
+    content: none;
+  }
+
+  .process__bracket-text {
+    position: static;
+    transform: none;
+    display: block;
+    max-width: none;
+    padding: 0;
+    text-align: left;
+  }
 }
 
 /* Mobile : empilement, connecteurs masqués */
