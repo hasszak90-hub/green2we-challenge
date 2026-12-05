@@ -2570,9 +2570,11 @@ body.menu-open {
   grid-template-columns: 1fr 1.25fr 1fr;
   grid-template-areas:
     "decision branch start"
-    ".        grant  .";
-  gap: 24px 44px;
-  align-items: center;
+    "bleft    grant  bright"
+    "bbar     bbar   bbar";
+  column-gap: 44px;
+  row-gap: 0;
+  align-items: stretch;
 }
 
 .process-card {
@@ -2598,27 +2600,21 @@ body.menu-open {
   color: var(--ink-2);
 }
 
+/* Numéros : même style que la section « Notre approche » */
 .process-card__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  margin-bottom: 12px;
+  display: block;
+  margin-bottom: 6px;
   font-family: var(--font-head);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  color: var(--white);
-  border-radius: 50%;
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #7dd3fc;
 }
 
 .process-card--decision {
   grid-area: decision;
   border-color: var(--teal-600);
-}
-
-.process-card--decision .process-card__num {
-  background: var(--teal-600);
 }
 
 .process__branch {
@@ -2635,12 +2631,9 @@ body.menu-open {
   border-color: var(--green-700);
 }
 
-.process-card--auth .process-card__num {
-  background: var(--green-700);
-}
-
 .process-card--grant {
   grid-area: grant;
+  margin: 24px 0;
   background: #fffdf5;
   border: 1px dashed var(--gold-500);
 }
@@ -2653,21 +2646,12 @@ body.menu-open {
   color: #4a3a12;
 }
 
-.process-card--grant .process-card__num {
-  background: var(--gold-500);
-  color: #3f2f0a;
-}
-
 .process-card--start {
   grid-area: start;
   border-color: rgba(30, 58, 138, 0.25);
 }
 
-.process-card--start .process-card__num {
-  background: var(--blue-900);
-}
-
-/* Connecteurs (ordinateur uniquement) */
+/* Connecteurs horizontaux (ordinateur) */
 @media (min-width: 1024px) {
   .process-card--decision::after,
   .process__branch::after {
@@ -2688,22 +2672,23 @@ body.menu-open {
   }
 }
 
-/* Arc « accompagnement » (sans pastille) */
-.process__bracket {
-  position: relative;
-  height: 76px;
-  margin-top: clamp(28px, 3.5vw, 44px);
+/* Arc « accompagnement » : du bas de la carte 1 au bas de la carte 5 */
+.process__bleft {
+  grid-area: bleft;
   border-left: 2px solid rgba(255, 255, 255, 0.28);
-  border-bottom: 2px solid rgba(255, 255, 255, 0.28);
-  border-right: 2px solid rgba(255, 255, 255, 0.28);
-  border-radius: 0 0 6px 6px;
 }
 
-.process__bracket::after {
+.process__bright {
+  grid-area: bright;
+  position: relative;
+  border-right: 2px solid rgba(255, 255, 255, 0.28);
+}
+
+.process__bright::before {
   content: "";
   position: absolute;
   top: -9px;
-  right: -6px;
+  right: -7px;
   width: 0;
   height: 0;
   border-left: 6px solid transparent;
@@ -2711,44 +2696,21 @@ body.menu-open {
   border-bottom: 9px solid rgba(255, 255, 255, 0.28);
 }
 
+.process__bbar {
+  grid-area: bbar;
+  padding-top: 14px;
+  border-top: 2px solid rgba(255, 255, 255, 0.28);
+  text-align: center;
+}
+
 .process__bracket-text {
-  position: absolute;
-  left: 50%;
-  bottom: 12px;
-  transform: translateX(-50%);
-  max-width: 92%;
-  padding: 0 10px;
+  margin: 0;
   font-size: 0.9375rem;
   line-height: 1.5;
-  text-align: center;
   color: #cbd5e1;
 }
 
-@media (max-width: 900px) {
-  .process__bracket {
-    height: auto;
-    margin-top: 24px;
-    padding-top: 16px;
-    border: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 0;
-  }
-
-  .process__bracket::after {
-    content: none;
-  }
-
-  .process__bracket-text {
-    position: static;
-    transform: none;
-    display: block;
-    max-width: none;
-    padding: 0;
-    text-align: left;
-  }
-}
-
-/* Mobile : empilement, connecteurs masqués */
+/* Mobile : empilement, arc réduit à une légende */
 @media (max-width: 900px) {
   .process__flow {
     grid-template-columns: 1fr;
@@ -2756,7 +2718,26 @@ body.menu-open {
       "decision"
       "branch"
       "grant"
-      "start";
-    gap: 16px;
+      "start"
+      "bbar";
+    row-gap: 16px;
+  }
+
+  .process-card--grant {
+    margin: 0;
+  }
+
+  .process__bleft,
+  .process__bright {
+    display: none;
+  }
+
+  .process__bbar {
+    padding-top: 16px;
+    margin-top: 8px;
+  }
+
+  .process__bracket-text {
+    text-align: left;
   }
 }
