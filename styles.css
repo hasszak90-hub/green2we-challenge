@@ -2592,7 +2592,7 @@ body.menu-open {
   font-size: 1.375rem;
   font-weight: 800;
   line-height: 1;
-  color: var(--blue-100);
+  color: var(--blue-700);
 }
 
 .process-card h3 {
@@ -2621,7 +2621,7 @@ body.menu-open {
 }
 
 .process-card--4 h3 { color: #d97706; }
-.process-card--4 .process-num { color: #d97706; opacity: 0.55; }
+.process-card--4 .process-num { color: #b45309; }
 
 /* Cadre pointillé vert autour des cartes 2 et 3 */
 .process-group {
