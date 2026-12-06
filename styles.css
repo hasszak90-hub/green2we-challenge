@@ -2694,13 +2694,7 @@ body.menu-open {
   z-index: 1;
 }
 
-.process-apres {
-  position: absolute;
-  left: 20%;
-  top: 78%;
-  font-size: 0.8125rem;
-  color: #fbbf24;
-}
+
 
 /* --- Trait pointillé 4 → 5 (démarche parallèle) --- */
 .process-to-5 {
@@ -2751,18 +2745,21 @@ body.menu-open {
 /* --- Rail « accompagnement » (U continu vers le bas de la carte 5) --- */
 .process-rail {
   grid-area: rl;
-  align-self: start;
+  grid-row: 3 / 5;
   justify-self: start;
   position: relative;
-  width: 86%;
-  height: clamp(56px, 7vw, 84px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 80%;
+  margin-left: 5.5%;
   border-left: 2px solid rgba(255, 255, 255, 0.55);
   border-bottom: 2px solid rgba(255, 255, 255, 0.55);
 }
 
 .process-rail__label {
   margin: 0;
-  padding: 18px 0 0;
+  padding: 0 0 18px;
   text-align: center;
   font-family: var(--font-head);
   font-size: 1.0625rem;
@@ -2785,7 +2782,6 @@ body.menu-open {
 
   .process-group,
   .process-line-dashed-v,
-  .process-apres,
   .process-up,
   .process-to-5,
   .process-card--1::after,
@@ -2798,7 +2794,9 @@ body.menu-open {
   }
 
   .process-rail {
+    grid-row: auto;
     width: 100%;
+    margin-left: 0;
     height: 40px;
   }
 
