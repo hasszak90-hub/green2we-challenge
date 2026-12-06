@@ -29,7 +29,7 @@
         entry.target.classList.add('is-visible');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 120px 0px' });
 
     revealables.forEach(function (element) {
       observer.observe(element);
