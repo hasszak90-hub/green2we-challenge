@@ -2745,8 +2745,10 @@ body.menu-open {
 /* --- Rail « accompagnement » (U continu vers le bas de la carte 5) --- */
 .process-rail {
   grid-area: rl;
-  grid-row: 3 / 5;
+  grid-row: 1 / 5;      /* le montant gauche remonte jusqu'au niveau de la carte 1 */
+  align-self: stretch;
   justify-self: start;
+  z-index: 0;           /* passe derrière les cartes */
   position: relative;
   display: flex;
   align-items: flex-end;
