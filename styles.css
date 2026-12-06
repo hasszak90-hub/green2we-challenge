@@ -2566,20 +2566,15 @@ body.menu-open {
 
 /* Mobile : colonne unique, ordre 1 → 2 → 3 → 4 → 5 */
 .process__flow {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "decision"
-    "env"
-    "permit"
-    "grant"
-    "start";
+  position: relative;
+  display: flex;
+  flex-direction: column;
   gap: 18px;
-  align-items: start;
 }
 
 .process-card {
   position: relative;
+  z-index: 1;
   padding: 22px 20px;
   background: var(--white);
   border: 1px solid var(--line);
@@ -2612,14 +2607,21 @@ body.menu-open {
   color: #7dd3fc;
 }
 
-.process-card--decision { grid-area: decision; border-color: var(--teal-600); }
-.process-card--env { grid-area: env; border-color: var(--green-700); }
-.process-card--permit { grid-area: permit; border-color: var(--green-700); }
-.process-card--start { grid-area: start; border-color: rgba(30, 58, 138, 0.3); }
+.process-card--decision {
+  border-color: var(--teal-600);
+}
+
+.process-card--env,
+.process-card--permit {
+  border-color: var(--green-700);
+}
+
+.process-card--start {
+  border-color: rgba(30, 58, 138, 0.3);
+}
 
 /* Subvention : démarche parallèle, distincte */
 .process-card--grant {
-  grid-area: grant;
   background: #fffbeb;
   border: 2px dashed #d97706;
 }
@@ -2632,69 +2634,55 @@ body.menu-open {
   color: #6b4a12;
 }
 
+/* Calque des connecteurs (ordinateur uniquement) */
+.process__links {
+  display: none;
+}
+
 /* Ordinateur : schéma 3 colonnes */
 @media (min-width: 1024px) {
   .process__flow {
-    grid-template-columns: 1fr 1.2fr 1fr;
-    grid-template-areas:
-      "decision env     start"
-      "decision permit  start"
-      "grant    .       .";
-    column-gap: 44px;
-    row-gap: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    min-height: 680px;
+    gap: 40px;
     align-items: center;
   }
 
-  /* Trait + pointe : carte 1 → cartes 2 et 3 ; cartes 2 et 3 → carte 5 */
-  .process-card--decision::after,
-  .process-card--env::after,
-  .process-card--permit::after {
-    content: "";
+  .process__links {
+    display: block;
     position: absolute;
-    top: 50%;
-    right: -44px;
-    width: 44px;
-    height: 2px;
-    background: rgba(255, 255, 255, 0.3);
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
-  .process-card--decision::before,
-  .process-card--env::before,
-  .process-card--permit::before {
-    content: "";
-    position: absolute;
-    top: 50%;
-    right: -44px;
-    width: 0;
-    height: 0;
-    transform: translateY(-50%);
-    border-top: 5px solid transparent;
-    border-bottom: 5px solid transparent;
-    border-left: 7px solid rgba(255, 255, 255, 0.45);
+  .process-card--decision {
+    grid-column: 1;
+    grid-row: 1 / span 3;
   }
 
-  /* Flèche pointillée : carte 1 → Subvention */
-  .process-card--grant::before {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 100%;
-    height: 28px;
-    margin-left: -1px;
-    border-left: 2px dashed #d97706;
+  .process-card--env {
+    grid-column: 2;
+    grid-row: 1;
   }
 
-  .process-card--grant::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: 100%;
-    width: 0;
-    height: 0;
-    transform: translateX(-50%);
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 7px solid #d97706;
+  .process-card--permit {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .process-card--grant {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .process-card--start {
+    grid-column: 3;
+    grid-row: 1 / span 3;
   }
 }
 
