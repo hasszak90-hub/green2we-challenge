@@ -2589,7 +2589,7 @@ body.menu-open {
 .process-num {
   display: block;
   font-family: var(--font-head);
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
