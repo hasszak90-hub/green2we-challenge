@@ -2731,7 +2731,6 @@ body.menu-open {
   grid-area: rl;
   justify-self: center;
   align-self: center;
-  margin-top: clamp(24px, 3vw, 40px);
   display: flex;
   justify-content: center;
   text-align: center;
@@ -2774,7 +2773,6 @@ body.menu-open {
 
   .process-rail {
     grid-row: auto;
-    margin-top: 20px;
     justify-self: start;
   }
 
