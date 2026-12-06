@@ -2527,7 +2527,7 @@ body.menu-open {
 }
 
 /* ==========================================================================
-   ACCOMPAGNEMENT — schéma de processus épuré
+   ACCOMPAGNEMENT — schéma de processus
    ========================================================================== */
 .process {
   padding: var(--section) 0;
@@ -2564,11 +2564,17 @@ body.menu-open {
   color: #cbd5e1;
 }
 
-/* Flux : 5 cartes, hauteur propre à chacune */
+/* Mobile : colonne unique, ordre 1 → 2 → 3 → 4 → 5 */
 .process__flow {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 40px;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "decision"
+    "env"
+    "permit"
+    "grant"
+    "start";
+  gap: 18px;
   align-items: start;
 }
 
@@ -2595,7 +2601,6 @@ body.menu-open {
   color: var(--ink-2);
 }
 
-/* Numéros : même style que « Notre approche » */
 .process-card__num {
   display: block;
   margin-bottom: 6px;
@@ -2607,48 +2612,59 @@ body.menu-open {
   color: #7dd3fc;
 }
 
-.process-card--decision {
-  border-color: var(--teal-600);
-}
+.process-card--decision { grid-area: decision; border-color: var(--teal-600); }
+.process-card--env { grid-area: env; border-color: var(--green-700); }
+.process-card--permit { grid-area: permit; border-color: var(--green-700); }
+.process-card--start { grid-area: start; border-color: rgba(30, 58, 138, 0.3); }
 
-.process-card--auth {
-  border-color: var(--green-700);
-}
-
+/* Subvention : démarche parallèle, distincte */
 .process-card--grant {
-  background: #fffdf5;
-  border-color: var(--gold-500);
+  grid-area: grant;
+  background: #fffbeb;
+  border: 2px dashed #d97706;
 }
 
 .process-card--grant h3 {
-  color: var(--gold-700);
+  color: #d97706;
 }
 
 .process-card--grant p {
-  color: #4a3a12;
+  color: #6b4a12;
 }
 
-.process-card--start {
-  border-color: rgba(30, 58, 138, 0.3);
-}
-
-/* Flèches entre les cartes (ordinateur) */
+/* Ordinateur : schéma 3 colonnes */
 @media (min-width: 1024px) {
-  .process-card::after {
+  .process__flow {
+    grid-template-columns: 1fr 1.2fr 1fr;
+    grid-template-areas:
+      "decision env     start"
+      "decision permit  start"
+      "grant    .       .";
+    column-gap: 44px;
+    row-gap: 28px;
+    align-items: center;
+  }
+
+  /* Trait + pointe : carte 1 → cartes 2 et 3 ; cartes 2 et 3 → carte 5 */
+  .process-card--decision::after,
+  .process-card--env::after,
+  .process-card--permit::after {
     content: "";
     position: absolute;
     top: 50%;
-    right: -40px;
-    width: 40px;
+    right: -44px;
+    width: 44px;
     height: 2px;
     background: rgba(255, 255, 255, 0.3);
   }
 
-  .process-card::before {
+  .process-card--decision::before,
+  .process-card--env::before,
+  .process-card--permit::before {
     content: "";
     position: absolute;
     top: 50%;
-    right: -40px;
+    right: -44px;
     width: 0;
     height: 0;
     transform: translateY(-50%);
@@ -2657,9 +2673,28 @@ body.menu-open {
     border-left: 7px solid rgba(255, 255, 255, 0.45);
   }
 
-  .process-card:last-child::after,
-  .process-card:last-child::before {
-    content: none;
+  /* Flèche pointillée : carte 1 → Subvention */
+  .process-card--grant::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    height: 28px;
+    margin-left: -1px;
+    border-left: 2px dashed #d97706;
+  }
+
+  .process-card--grant::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 7px solid #d97706;
   }
 }
 
@@ -2678,19 +2713,7 @@ body.menu-open {
   border-radius: 8px;
 }
 
-/* Tablette et mobile : empilement, pas de flèches */
-@media (max-width: 1023px) {
-  .process__flow {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-}
-
 @media (max-width: 640px) {
-  .process__flow {
-    grid-template-columns: 1fr;
-  }
-
   .process__note {
     font-size: 1rem;
     text-align: left;
