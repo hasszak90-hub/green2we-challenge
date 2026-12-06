@@ -908,16 +908,6 @@ address {
     z-index: 2;
   }
 
-  /* Raccord doux avec la section suivante */
-  .hero::after {
-    content: "";
-    position: absolute;
-    inset: auto 0 0;
-    height: 120px;
-    background: linear-gradient(to bottom, transparent, rgba(10, 29, 86, 0.55));
-    z-index: 1;
-    pointer-events: none;
-  }
 
   /* Badge (sur-titre) : plus grand, plus lisible sur la photo */
   .hero .hero__badge-top {
@@ -2527,66 +2517,79 @@ body.menu-open {
 }
 
 /* ==========================================================================
-   ACCOMPAGNEMENT — schéma de processus
+   SECTION ACCOMPAGNEMENT (WORKFLOW)
    ========================================================================== */
 .process {
   padding: var(--section) 0;
-  color: var(--white);
-  background-color: var(--blue-900);
-  background-image:
-    radial-gradient(560px 320px at 8% 0%, rgba(13, 148, 136, 0.3), transparent 62%),
-    radial-gradient(620px 380px at 94% 110%, rgba(56, 189, 248, 0.3), transparent 62%);
-}
-
-.process__head {
-  max-width: 780px;
-  margin-bottom: clamp(32px, 4vw, 56px);
-}
-
-.process .about__badge-top {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.28);
-}
-
-.process .about__badge-top .eyebrow {
-  color: #ffffff;
+  background: var(--bg);
 }
 
 .process h2 {
-  color: #ffffff;
+  color: var(--blue-900);
 }
 
-.process__intro {
+.process__header {
+  max-width: 800px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.process__header .about__badge-top {
+  margin-bottom: 16px;
+}
+
+.process__header .lead {
   max-width: 62ch;
-  margin-top: 14px;
-  font-size: 1.125rem;
-  line-height: 1.7;
-  color: #cbd5e1;
+  margin: 14px auto 0;
 }
 
-/* Mobile : colonne unique, ordre 1 → 2 → 3 → 4 → 5 */
-.process__flow {
+.process__grid {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-areas:
+    "step1 step2 step5"
+    "step1 step3 step5"
+    "step4 .     step5";
+  gap: 32px 40px;
 }
+
+.process-card--step1 { grid-area: step1; align-self: center; }
+.process-card--step2 { grid-area: step2; }
+.process-card--step3 { grid-area: step3; }
+.process-card--step4 { grid-area: step4; }
+.process-card--step5 { grid-area: step5; align-self: center; }
 
 .process-card {
   position: relative;
-  z-index: 1;
-  padding: 22px 20px;
+  padding: 32px;
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: var(--radius-card);
-  box-shadow: 0 14px 30px -24px rgba(2, 6, 23, 0.85);
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.process-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+}
+
+.process-card__num {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--font-head);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--blue-100);
 }
 
 .process-card h3 {
   margin: 0 0 8px;
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
+  font-weight: 700;
   color: var(--blue-900);
-  letter-spacing: -0.01em;
 }
 
 .process-card p {
@@ -2596,114 +2599,170 @@ body.menu-open {
   color: var(--ink-2);
 }
 
-.process-card__num {
-  display: block;
-  margin-bottom: 6px;
-  font-family: var(--font-head);
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #7dd3fc;
-}
-
-.process-card--decision {
-  border-color: var(--teal-600);
-}
-
-.process-card--env,
-.process-card--permit {
-  border-color: var(--green-700);
-}
-
-.process-card--start {
-  border-color: rgba(30, 58, 138, 0.3);
-}
-
-/* Subvention : démarche parallèle, distincte */
-.process-card--grant {
+/* Carte 4 : démarche parallèle, distincte */
+.process-card--step4 {
   background: #fffbeb;
   border: 2px dashed #d97706;
 }
 
-.process-card--grant h3 {
+.process-card--step4 h3 {
   color: #d97706;
 }
 
-.process-card--grant p {
-  color: #6b4a12;
+.process-card--step4 .process-card__num {
+  color: #d97706;
+  opacity: 0.5;
 }
 
-/* Calque des connecteurs (ordinateur uniquement) */
-.process__links {
-  display: none;
+/* --- Flèches de connexion --- */
+.connector-line {
+  position: absolute;
+  z-index: 3;
 }
 
-/* Ordinateur : schéma 3 colonnes */
-@media (min-width: 1024px) {
-  .process__flow {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: repeat(3, minmax(0, 1fr));
-    min-height: 680px;
-    gap: 40px;
-    align-items: center;
-  }
-
-  .process__links {
-    display: block;
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-
-  .process-card--decision {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-  }
-
-  .process-card--env {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .process-card--permit {
-    grid-column: 2;
-    grid-row: 2;
-  }
-
-  .process-card--grant {
-    grid-column: 2;
-    grid-row: 3;
-  }
-
-  .process-card--start {
-    grid-column: 3;
-    grid-row: 1 / span 3;
-  }
+/* 1 → 2 */
+.connector-line--to-2 {
+  top: 25%;
+  right: -40px;
+  width: 40px;
+  height: 2px;
+  background: var(--line-2);
 }
 
-/* Note finale mise en valeur */
-.process__note {
-  max-width: 760px;
-  margin: clamp(32px, 4vw, 48px) auto 0;
-  padding: 16px 20px;
+.connector-line--to-2::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid var(--line-2);
+}
+
+/* 1 → 3 */
+.connector-line--to-3 {
+  top: 75%;
+  right: -40px;
+  width: 40px;
+  height: 2px;
+  background: var(--line-2);
+}
+
+.connector-line--to-3::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid var(--line-2);
+}
+
+/* 2 → 5 et 3 → 5 */
+.connector-line--to-5 {
+  top: 50%;
+  right: -40px;
+  width: 40px;
+  height: 2px;
+  background: var(--line-2);
+}
+
+.connector-line--to-5::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  right: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 6px solid var(--line-2);
+}
+
+/* 4 → 5 (traverse la colonne centrale) */
+.process-card--step4 .connector-line--to-5 {
+  top: 50%;
+  right: auto;
+  left: 100%;
+  width: calc(100% + 80px);
+  height: 0;
+  background: transparent;
+  border-top: 2px dashed #d97706;
+}
+
+.process-card--step4 .connector-line--to-5::after {
+  top: -6px;
+  right: 0;
+  border-left-color: #d97706;
+}
+
+/* 1 → 4 (pointillés ambrés) */
+.connector-line--to-4 {
+  bottom: -32px;
+  left: 50%;
+  width: 0;
+  height: 32px;
+  border-left: 2px dashed #d97706;
+}
+
+.connector-line--to-4::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -5px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid #d97706;
+}
+
+/* --- Note finale --- */
+.process__footer {
+  margin-top: 60px;
+  text-align: center;
+}
+
+.process__footer p {
+  display: inline-block;
+  padding: 16px 32px;
   font-family: var(--font-head);
   font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.5;
-  text-align: center;
+  font-weight: 600;
   color: var(--blue-900);
   background: var(--blue-50);
-  border-radius: 8px;
+  border: 1px solid var(--blue-100);
+  border-radius: 50px;
 }
 
-@media (max-width: 640px) {
-  .process__note {
+/* --- Responsive --- */
+@media (max-width: 980px) {
+  .process__header {
+    margin-bottom: 36px;
+  }
+
+  .process__grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "step1"
+      "step2"
+      "step3"
+      "step4"
+      "step5";
+    gap: 24px;
+  }
+
+  .process-card {
+    padding: 24px;
+  }
+
+  .connector-line {
+    display: none;
+  }
+
+  .process__footer {
+    margin-top: 36px;
+  }
+
+  .process__footer p {
+    padding: 14px 20px;
     font-size: 1rem;
-    text-align: left;
+    border-radius: 16px;
   }
 }

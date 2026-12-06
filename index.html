@@ -287,76 +287,55 @@
     <!-- ============================== 6 DOMAINES ============================== -->
     
     <!-- ============================== ACCOMPAGNEMENT ============================== -->
-    <section class="process reveal" id="accompagnement" aria-labelledby="process-titre">
+    <section class="process reveal" id="accompagnement">
       <div class="wrap">
-        <div class="process__head">
-          <div class="about__badge-top">
-            <p class="eyebrow">Accompagnement de A à Z</p>
-          </div>
-          <h2 id="process-titre">Notre bureau à vos côtés, de l’étude au suivi</h2>
-          <p class="process__intro">
-            Notre bureau vous accompagne à chaque étape : de la préparation de vos dossiers
-            d’autorisation jusqu’au démarrage de votre unité industrielle.
-          </p>
+        <div class="process__header">
+          <div class="about__badge-top"><p class="eyebrow">Accompagnement de A à Z</p></div>
+          <h2>Notre bureau à vos côtés, de l’étude au suivi</h2>
+          <p class="lead">Notre bureau vous accompagne à chaque étape : de la préparation de vos dossiers d’autorisation jusqu’au démarrage de votre unité industrielle.</p>
         </div>
 
-        <div class="process__flow" data-stagger>
-          <svg class="process__links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <marker id="pc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto" markerUnits="strokeWidth">
-                <path d="M0 0 L10 5 L0 10 Z" fill="rgba(255,255,255,0.55)"></path>
-              </marker>
-              <marker id="pc-arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto" markerUnits="strokeWidth">
-                <path d="M0 0 L10 5 L0 10 Z" fill="#d97706"></path>
-              </marker>
-            </defs>
+        <div class="process__grid">
+      <div class="process-card process-card--step1">
+        <span class="process-card__num" aria-hidden="true">1</span>
+        <h3>Décision d’installation</h3>
+        <p>Préparation du dossier pour l’obtention de la décision d’installation.</p>
+        <div class="connector-line connector-line--right connector-line--to-2" aria-hidden="true"></div>
+        <div class="connector-line connector-line--right connector-line--to-3" aria-hidden="true"></div>
+        <div class="connector-line connector-line--bottom connector-line--dashed connector-line--to-4" aria-hidden="true"></div>
+      </div>
 
-            <!-- 1 → 2 -->
-            <path d="M31 16 H34.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow)"></path>
-            <!-- 1 → 3 -->
-            <path d="M31 50 H34.5" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow)"></path>
-            <!-- 2 → 5 -->
-            <path d="M65.5 16 H69" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow)"></path>
-            <!-- 3 → 5 -->
-            <path d="M65.5 50 H69" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow)"></path>
+      <div class="process-card process-card--step2">
+        <span class="process-card__num" aria-hidden="true">2</span>
+        <h3>Décision environnementale</h3>
+        <p>La préparation du dossier pour l’obtention de la décision environnementale.</p>
+        <div class="connector-line connector-line--right connector-line--to-5" aria-hidden="true"></div>
+      </div>
 
-            <!-- 1 → 4 (parallèle, pointillés ambrés) -->
-            <path d="M31 62 V84 H34.5" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow-amber)"></path>
-            <!-- 4 → 5 (parallèle, pointillés ambrés) -->
-            <path d="M65.5 84 H69" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 5" vector-effect="non-scaling-stroke" marker-end="url(#pc-arrow-amber)"></path>
-          </svg>
-          <article class="process-card process-card--decision stagger-item stagger-1">
-            <span class="process-card__num" aria-hidden="true">1</span>
-            <h3>Décision d’installation</h3>
-            <p>Préparation du dossier pour l’obtention de la décision d’installation.</p>
-          </article>
+      <div class="process-card process-card--step3">
+        <span class="process-card__num" aria-hidden="true">3</span>
+        <h3>Permis d’exploitation</h3>
+        <p>La préparation du dossier pour l’obtention du permis d’exploitation.</p>
+        <div class="connector-line connector-line--right connector-line--to-5" aria-hidden="true"></div>
+      </div>
 
-          <article class="process-card process-card--env stagger-item stagger-2">
-            <span class="process-card__num" aria-hidden="true">2</span>
-            <h3>Décision environnementale</h3>
-            <p>La préparation du dossier pour l’obtention de la décision environnementale.</p>
-          </article>
+      <div class="process-card process-card--step5">
+        <span class="process-card__num" aria-hidden="true">5</span>
+        <h3>Démarrage de l’activité</h3>
+        <p>Une fois les autorisations obtenues, l’unité industrielle démarre son activité.</p>
+      </div>
 
-          <article class="process-card process-card--permit stagger-item stagger-3">
-            <span class="process-card__num" aria-hidden="true">3</span>
-            <h3>Permis d’exploitation</h3>
-            <p>La préparation du dossier pour l’obtention du permis d’exploitation.</p>
-          </article>
-
-          <article class="process-card process-card--grant stagger-item stagger-4">
-            <span class="process-card__num" aria-hidden="true">4</span>
-            <h3>Subvention</h3>
-            <p>Après la décision d’installation, nous vous aidons et vous orientons pour préparer le dossier de subvention. L’octroi dépend de l’administration.</p>
-          </article>
-
-          <article class="process-card process-card--start stagger-item stagger-5">
-            <span class="process-card__num" aria-hidden="true">5</span>
-            <h3>Démarrage de l’activité</h3>
-            <p>Une fois les autorisations obtenues, l’unité industrielle démarre son activité.</p>
-          </article>
+      <div class="process-card process-card--step4">
+        <span class="process-card__num" aria-hidden="true">4</span>
+        <h3>Subvention</h3>
+        <p>Après la décision d’installation, nous vous aidons et vous orientons pour préparer le dossier de subvention. L’octroi dépend de l’administration.</p>
+        <div class="connector-line connector-line--right connector-line--dashed connector-line--to-5" aria-hidden="true"></div>
+      </div>
         </div>
 
-        <p class="process__note">Accompagnement de notre bureau, depuis le début jusqu’au démarrage</p>
+        <div class="process__footer">
+          <p>Accompagnement de notre bureau, depuis le début jusqu’au démarrage</p>
+        </div>
       </div>
     </section>
 
