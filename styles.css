@@ -2729,16 +2729,33 @@ body.menu-open {
 /* --- Rail « accompagnement » (U continu vers le bas de la carte 5) --- */
 .process-rail {
   grid-area: rl;
-  justify-self: center;
-  align-self: center;
+  grid-row: 3 / 5;                       /* montants à hauteur des cartes 4/5 */
+  position: relative;
+  z-index: 1;
   display: flex;
+  align-items: flex-end;
   justify-content: center;
-  text-align: center;
+  justify-self: start;
+  width: 78%;
+  margin-left: 11%;                      /* départ au centre de la carte 1 */
+  border-left: 2px solid rgba(255, 255, 255, 0.55);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.55);
+  border-right: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.process-rail::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-bottom: 9px solid rgba(255, 255, 255, 0.55);
 }
 
 .process-rail__label {
   margin: 0;
-  padding: 0 0 18px;
+  padding: 0 0 16px;
   text-align: center;
   font-family: var(--font-head);
   font-size: 1.0625rem;
@@ -2774,6 +2791,13 @@ body.menu-open {
   .process-rail {
     grid-row: auto;
     justify-self: start;
+    width: 100%;
+    margin-left: 0;
+    border: 0;
+  }
+
+  .process-rail::before {
+    content: none;
   }
 
   .process-rail__label {
