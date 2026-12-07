@@ -172,6 +172,24 @@ document.addEventListener('DOMContentLoaded', function () {
     return;
   }
 
+  // Chargement différé : seule la première diapositive pèse sur l'affichage
+  // initial ; les suivantes arrivent une fois la page entièrement chargée.
+  function loadDeferred() {
+    images.forEach(function (img) {
+      var src = img.getAttribute('data-src');
+      if (src) {
+        img.removeAttribute('data-src');
+        img.src = src;
+      }
+    });
+  }
+
+  if (document.readyState === 'complete') {
+    loadDeferred();
+  } else {
+    window.addEventListener('load', loadDeferred);
+  }
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   var index = 0;
   var timer = null;
