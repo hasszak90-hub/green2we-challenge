@@ -2644,6 +2644,9 @@ body.menu-open {
   /* le cadre déborde de --group-pad : on le retire pour tomber pile
      sur le départ des branches (bord gauche des cartes) */
   right: calc(100% + var(--gap-c) / 2 - var(--group-pad));
+  /* les branches sont des boîtes de 12 px : leur trait est 6 px plus bas
+     que le centre de la carte ; on décale la barre pour la rejoindre */
+  top: calc(25% + 6px);
 }
 
 .process-group::after {
