@@ -2626,28 +2626,76 @@ body.menu-open {
   pointer-events: none;
 }
 
-/* --- Flèche 1 → 2 (clip-path : trait + pointe) --- */
-.process-card--1::after,
-.process-card--1::before,
+/* --- Fourche : carte 1 → cartes 2 et 3 (démarches simultanées) --- */
+.process-card--1::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: calc(var(--gap-c) / -2);
+  width: calc(var(--gap-c) / 2);
+  height: 2px;
+  background: var(--blue-100);
+}
+
+.process-card--1::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 25%;
+  right: calc(var(--gap-c) / -2);
+  width: 2px;
+  height: 50%;
+  background: var(--blue-100);
+}
+
+.process-card--2::before,
+.process-card--3::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: calc(var(--gap-c) / -2);
+  width: calc(var(--gap-c) / 2);
+  height: 12px;
+  background: var(--blue-100);
+  clip-path: polygon(0 40%, 74% 40%, 74% 10%, 100% 50%, 74% 90%, 74% 60%, 0 60%);
+}
+
+/* --- Convergence : cartes 2 et 3 → carte 5 (résultat commun) --- */
 .process-card--2::after,
 .process-card--3::after {
   content: "";
   position: absolute;
   z-index: 3;
-  right: calc(-1 * var(--gap-c));
-  width: var(--gap-c);
-  height: 12px;
+  top: 50%;
+  right: 0;
+  width: calc(var(--gap-c) / 2);
+  height: 2px;
   background: var(--blue-100);
-  clip-path: polygon(0 40%, 82% 40%, 82% 0, 100% 50%, 82% 100%, 82% 60%, 0 60%);
 }
 
-.process-card--1::after { top: 25%; }
-.process-card--1::before { top: 75%; }
+.process-card--5::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 25%;
+  right: calc(100% + var(--gap-c) / 2);
+  width: 2px;
+  height: 50%;
+  background: var(--blue-100);
+}
 
-/* --- Flèches 2 → 5 et 3 → 5 --- */
-.process-card--2::after,
-.process-card--3::after {
+.process-card--5::before {
+  content: "";
+  position: absolute;
+  z-index: 3;
   top: 50%;
+  right: calc(100% - 1px);
+  width: calc(var(--gap-c) / 2);
+  height: 12px;
+  background: var(--blue-100);
+  clip-path: polygon(0 40%, 74% 40%, 74% 10%, 100% 50%, 74% 90%, 74% 60%, 0 60%);
 }
 
 /* --- Flèche pointillée 1 → 4 --- */
@@ -2771,8 +2819,12 @@ body.menu-open {
   .process-to-5,
   .process-card--1::after,
   .process-card--1::before,
+  .process-card--2::before,
+  .process-card--3::before,
   .process-card--2::after,
   .process-card--3::after,
+  .process-card--5::before,
+  .process-card--5::after,
   .process-card--4::before,
   .process-card--4::after {
     display: none;
