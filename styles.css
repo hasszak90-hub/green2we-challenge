@@ -2651,6 +2651,8 @@ body.menu-open {
 
 .process-group::after {
   left: calc(100% + var(--gap-c) / 2 - var(--group-pad));
+  /* les amorces sont des traits de 2 px : leur ligne est 2 px sous le centre */
+  top: calc(25% + 2px);
 }
 
 /* --- Fourche : carte 1 → cartes 2 et 3 (démarches simultanées) --- */
