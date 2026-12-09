@@ -2841,21 +2841,10 @@ body.menu-open {
     display: none;
   }
 
-  .process-rail {
-    grid-row: auto;
-    justify-self: start;
-    width: 100%;
-    margin-left: 0;
-    border: 0;
-  }
-
-  .process-rail::before {
-    content: none;
-  }
-
+  /* Le rail « accompagnement » et son libellé sont masqués sur mobile */
+  .process-rail,
   .process-rail__label {
-    font-size: 0.9375rem;
-    text-align: left;
+    display: none;
   }
 }
 
