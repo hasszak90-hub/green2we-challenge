@@ -2585,19 +2585,9 @@ body.menu-open {
   box-shadow: 0 16px 36px -26px rgba(2, 6, 23, 0.9);
 }
 
-/* Numéros : identiques à ceux de « Notre approche » */
-.process-num {
-  display: block;
-  font-family: var(--font-head);
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: #7dd3fc;
-}
 
 .process-card h3 {
-  margin: 14px 0 8px;
+  margin: 0 0 8px;
   font-size: 1.0625rem;
   color: var(--blue-900);
 }
@@ -2622,7 +2612,6 @@ body.menu-open {
 }
 
 .process-card--4 h3 { color: #d97706; }
-.process-card--4 .process-num { color: #d97706; }
 
 /* Cadre pointillé vert autour des cartes 2 et 3 */
 .process-group {
