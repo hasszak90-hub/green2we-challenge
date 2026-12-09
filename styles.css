@@ -2657,8 +2657,11 @@ body.menu-open {
 
 .process-group::after {
   left: calc(100% + var(--gap-c) / 2 - var(--group-pad));
-  /* les amorces sont des traits de 2 px : leur ligne est 2 px sous le centre */
+  /* les amorces sont des traits de 2 px : leur ligne est 2 px sous le centre.
+     On remonte le départ de 2 px ET on raccourcit d'autant pour que le bas
+     de la barre tombe pile sur l'amorce basse (plus de dépassement). */
   top: calc(25% + 2px);
+  height: calc(50% - 2px);
 }
 
 /* --- Fourche : carte 1 → cartes 2 et 3 (démarches simultanées) --- */
