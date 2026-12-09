@@ -2641,11 +2641,13 @@ body.menu-open {
 }
 
 .process-group::before {
-  right: calc(100% + var(--gap-c) / 2 + var(--group-pad));   /* barre de fourche */
+  /* le cadre déborde de --group-pad : on le retire pour tomber pile
+     sur le départ des branches (bord gauche des cartes) */
+  right: calc(100% + var(--gap-c) / 2 - var(--group-pad));
 }
 
 .process-group::after {
-  left: calc(100% + var(--gap-c) / 2 + var(--group-pad));    /* barre de convergence */
+  left: calc(100% + var(--gap-c) / 2 - var(--group-pad));
 }
 
 /* --- Fourche : carte 1 → cartes 2 et 3 (démarches simultanées) --- */
