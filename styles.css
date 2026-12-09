@@ -3005,7 +3005,7 @@ body.menu-open {
 }
 
 .process-teaser__box h2 {
-  max-width: 18ch;                 /* force un retour à la ligne équilibré */
+  max-width: 26ch;                 /* deux lignes équilibrées */
   margin: 20px auto 14px;
   font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.35rem);
   line-height: 1.15;
