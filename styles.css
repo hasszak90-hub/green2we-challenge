@@ -2655,7 +2655,7 @@ body.menu-open {
   position: absolute;
   z-index: 3;
   top: 50%;
-  right: calc(var(--gap-c) / -2);
+  left: calc(var(--gap-c) / -2);   /* à gauche de la carte : rejoint la barre de fourche */
   width: calc(var(--gap-c) / 2);
   height: 12px;
   background: var(--blue-100);
