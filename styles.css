@@ -2543,10 +2543,18 @@ body.menu-open {
   color: var(--blue-100);
 }
 
-/* Le badge garde la pastille claire de référence, même sur fond bleu
-   (comme .domains__badge-top) : une seule identité de badge sur le site. */
+/* Badge sur fond bleu : même pastille translucide que le teaser */
 .process__header .about__badge-top {
   margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.process__header .about__badge-top .eyebrow {
+  font-size: 1.0625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
 }
 
 /* --- Grille : 3 colonnes × 3 lignes --- */
@@ -2983,25 +2991,27 @@ body.menu-open {
 
 /* Badge : pastille claire de référence (identique à .about__badge-top) */
 .process-teaser__box .eyebrow::before {
-  background: var(--green-700);
+  width: 24px;
+  height: 2px;
+  background: #4ade80;
 }
 
+/* Badge sur fond sombre : pastille translucide, libellé en majuscules */
 .process-teaser__box .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   margin: 0;
-  padding: 10px 24px;
+  padding: 11px 26px;
   font-family: var(--font-head);
   font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--green-700);
-  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-  border: 1px solid rgba(34, 197, 94, 0.45);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 50px;
-  box-shadow: 0 8px 22px -12px rgba(22, 163, 74, 0.55);
 }
 
 .process-teaser__box h2 {
