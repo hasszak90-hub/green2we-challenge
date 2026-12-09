@@ -2616,6 +2616,7 @@ body.menu-open {
 
 /* Cadre pointillé vert autour des cartes 2 et 3 */
 .process-group {
+  position: relative;
   grid-column: 2;
   grid-row: 1 / 3;
   align-self: stretch;
