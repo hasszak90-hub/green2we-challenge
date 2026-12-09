@@ -2532,6 +2532,7 @@ body.menu-open {
   text-align: left;
 }
 
+.process__header h1,
 .process__header h2 {
   color: var(--white);
 }
@@ -2959,4 +2960,37 @@ body.menu-open {
   .blog-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* ==========================================================================
+   TEASER ACCOMPAGNEMENT (page d'accueil)
+   ========================================================================== */
+.process-teaser {
+  padding: clamp(40px, 5vw, 64px) 0;
+  background: var(--bg);
+}
+
+.process-teaser__box {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(28px, 3.5vw, 40px);
+  text-align: center;
+  background: var(--blue-50);
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius-card);
+}
+
+.process-teaser__box .eyebrow {
+  color: var(--blue-900);
+}
+
+.process-teaser__box h2 {
+  margin: 8px 0 12px;
+  color: var(--blue-900);
+}
+
+.process-teaser__box p:not(.eyebrow) {
+  max-width: 52ch;
+  margin: 0 auto 24px;
+  color: var(--ink-2);
 }
