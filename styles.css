@@ -345,12 +345,14 @@ address {
 
 /* Liens texte : soulignement animé de gauche à droite au survol */
 .footer__nav a,
-.footer__contact a {
+.footer__contact a,
+.footer__bottom a {
   position: relative;
 }
 
 .footer__nav a::after,
-.footer__contact a::after {
+.footer__contact a::after,
+.footer__bottom a::after {
   content: "";
   position: absolute;
   right: 0;
@@ -364,8 +366,18 @@ address {
 }
 
 .footer__nav a:hover::after,
-.footer__contact a:hover::after {
+.footer__contact a:hover::after,
+.footer__bottom a:hover::after {
   transform: scaleX(1);
+}
+
+/* Liens légaux : même transition de couleur que le menu du footer */
+.footer__bottom a {
+  transition: color var(--t);
+}
+
+.footer__bottom a:hover {
+  color: var(--white);
 }
 
 /* ==========================================================================
