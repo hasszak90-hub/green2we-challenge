@@ -1,4 +1,20 @@
 /* ==========================================================================
+   IMAGES — pas de copie au clic droit
+   `pointer-events: none` retire l'image de la couche d'interaction : le
+   clic droit ne propose donc plus « Enregistrer l'image sous… » ni
+   « Copier le lien de l'image », l'image ne peut plus être glissée et son
+   texte n'est plus sélectionnable.
+   Aucune image du site n'est cliquable (les 2 images du logo sont dans un
+   <a> qui conserve sa zone cliquable), donc aucune interaction n'est perdue.
+   Limite assumée : le fichier reste accessible par son URL directe.
+   ========================================================================== */
+img {
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
+/* ==========================================================================
    Green 2we Challenge — styles.css
    Bureau d’études en ingénierie, énergie, eau et environnement
 
