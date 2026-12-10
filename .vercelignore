@@ -1,0 +1,15 @@
+# Fichiers exclus des déploiements Vercel (CLI `vercel --prod`).
+# Note : un déploiement par Git (push sur GitHub) ne voit de toute façon
+# que les fichiers suivis par git — le .gitignore suffit donc dans ce cas.
+# Ce fichier sert uniquement à exclure aussi ces fichiers en déploiement CLI.
+
+serveur-local.cmd
+site-netlify.zip
+_originaux/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Documentation (non servie par le site)
+*.md
