@@ -3101,25 +3101,3 @@ body.menu-open {
   border-color: var(--blue-50);
   color: var(--blue-900);
 }
-
-/* ==========================================================================
-   HERO EN CARTE INSÉRÉE (option B)
-   Le hero devient un bloc détaché des bords avec coins arrondis : la photo
-   du carrousel et son dégradé sont découpés par le border-radius (le
-   .hero a déjà overflow:hidden).
-   Le header, lui, n'est pas touché.
-   ========================================================================== */
-.hero {
-  margin-left: clamp(10px, 1.4vw, 20px);
-  margin-right: clamp(10px, 1.4vw, 20px);
-  border-radius: 28px;
-}
-
-@media (max-width: 980px) {
-  .hero {
-    margin-left: 8px;
-    margin-right: 8px;
-    border-radius: 18px;
-  }
-}
-
