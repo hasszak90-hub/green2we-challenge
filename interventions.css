@@ -164,22 +164,21 @@
   color: var(--blue-900);
 }
 
-.page-interventions .service-card__list {
+.page-interventions .service-card__block {
   display: grid;
-  gap: 14px;
-  margin: 0 0 18px;
+  gap: 4px;
 }
 
-.page-interventions .service-card__list dt {
-  margin-bottom: 4px;
-  font-size: 0.7188rem;      /* 11.5 px au lieu de 10.5 px */
+.page-interventions .service-card__label {
+  margin: 0;
+  font-size: 0.7188rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--blue-900);    /* #1e3a8a : contraste 11,4:1 au lieu de 4,6:1 */
+  color: var(--blue-900);
 }
 
-.page-interventions .service-card__list dd {
+.page-interventions .service-card__text {
   margin: 0;
   font-size: 0.9375rem;
   line-height: 1.6;
@@ -207,10 +206,6 @@
 
 .page-interventions .domain__cards .service-card h3 {
   margin: 0;
-}
-
-.page-interventions .domain__cards .service-card__list {
-  display: contents;
 }
 
 /* ==========================================================================
