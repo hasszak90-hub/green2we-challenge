@@ -192,8 +192,8 @@
    hauteurs différentes d'une carte à l'autre.
    Chaque carte devient une grille de 3 rangées héritées de la grille
    parente : les rangées titre / mission / résultat sont communes à toute la
-   rangée de cartes. Le <dl> passe en display:contents pour exposer ses deux
-   blocs comme rangées.
+   rangée de cartes. Le titre et les deux blocs sont des enfants directs de
+   la carte (plus de <dl>, aucun display:contents nécessaire).
    Navigateur sans subgrid : la déclaration est ignorée, la carte reste une
    grille à rangées automatiques — aucun dégât.
    ========================================================================== */
