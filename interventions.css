@@ -187,6 +187,33 @@
 }
 
 /* ==========================================================================
+   ALIGNEMENT DES CARTES (subgrid)
+   Les cartes d'une même rangée n'ont pas des titres de même hauteur (1 ou
+   2 lignes) : « MISSION » et « RÉSULTAT ATTENDU » se retrouvaient donc à des
+   hauteurs différentes d'une carte à l'autre.
+   Chaque carte devient une grille de 3 rangées héritées de la grille
+   parente : les rangées titre / mission / résultat sont communes à toute la
+   rangée de cartes. Le <dl> passe en display:contents pour exposer ses deux
+   blocs comme rangées.
+   Navigateur sans subgrid : la déclaration est ignorée, la carte reste une
+   grille à rangées automatiques — aucun dégât.
+   ========================================================================== */
+.page-interventions .domain__cards .service-card {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 14px;
+}
+
+.page-interventions .domain__cards .service-card h3 {
+  margin: 0;
+}
+
+.page-interventions .domain__cards .service-card__list {
+  display: contents;
+}
+
+/* ==========================================================================
    04. RESPONSIVE
    ========================================================================== */
 @media (max-width: 1080px) {
