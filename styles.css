@@ -103,7 +103,7 @@ img {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
+  scroll-padding-top: 110px;
   -webkit-text-size-adjust: 100%;
   background: var(--white);
 }
@@ -3101,3 +3101,38 @@ body.menu-open {
   border-color: var(--blue-50);
   color: var(--blue-900);
 }
+
+/* ==========================================================================
+   BARRE DE NAVIGATION FLOTTANTE (style pilule, inspiré Mastercard)
+   Le header sort du flux, devient une capsule insérée et centrée.
+   Pas d'overflow:hidden : les menus déroulants doivent pouvoir déborder.
+   Un padding sur le body compense la sortie du flux.
+   ========================================================================== */
+.site-header {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 32px));
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 36px rgba(3, 20, 60, 0.16);
+}
+
+body {
+  padding-top: 96px;
+}
+
+@media (max-width: 980px) {
+  .site-header {
+    top: 8px;
+    width: calc(100% - 24px);
+  }
+
+  body {
+    padding-top: 88px;
+  }
+}
+
