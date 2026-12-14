@@ -3173,3 +3173,16 @@ body {
     object-fit: cover;
   }
 }
+
+/* ==========================================================================
+   TEST — CONTENEUR DE PAGE INSÉRÉ (style Mastercard)
+   Le body est centré avec une largeur maximale : les sections blanches
+   s'arrêtent avant les bords et le fond de page (--bg) apparaît sur les côtés.
+   Pour annuler : supprimer ce bloc.
+   ========================================================================== */
+body {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  background: var(--bg);
+}
