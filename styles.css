@@ -3140,12 +3140,13 @@ body {
 
 @media (max-width: 980px) {
   .site-header {
-    top: 8px;
-    width: calc(100% - 24px);
+    /* collée au bord haut : plus d'espace au-dessus */
+    top: 0;
+    width: calc(100% - 16px);
   }
 
   body {
-    padding-top: 88px;
+    padding-top: 76px;
   }
 }
 
