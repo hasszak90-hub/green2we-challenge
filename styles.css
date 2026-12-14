@@ -1760,7 +1760,14 @@ address {
   }
 
   .about__media {
-    max-width: 560px;
+    /* pleine largeur, comme les images des cartes (plus de limite 560px) */
+    grid-column: 1 / -1;
+  }
+
+  .about__figure {
+    height: auto;
+    max-height: none;
+    aspect-ratio: 16 / 10;
   }
 
   .domains__grid {
