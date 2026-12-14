@@ -3152,4 +3152,14 @@ body {
     min-height: 0;
     aspect-ratio: 16 / 10;
   }
+
+  /* l'image remplit exactement le cadre (même surface que la bordure) */
+  .about__figure > img.about__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+  }
 }
