@@ -1072,6 +1072,8 @@ address {
 
 .about__figure {
   position: relative;
+  /* marge UA du <figure> neutralisée (40px de chaque côté par défaut) */
+  margin: 0;
   /* hauteur alignée sur le bloc de texte, plafonnée pour ne pas déborder */
   height: 100%;
   max-height: 460px;
