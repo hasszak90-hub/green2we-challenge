@@ -3193,16 +3193,3 @@ body {
   padding-right: clamp(12px, 2vw, 28px);
   background: var(--bg);
 }
-
-/* ==========================================================================
-   TEST — SECTIONS À COINS ARRONDIS (style Mastercard)
-   Chaque grande section devient un bloc arrondi posé sur le fond de page.
-   Pour annuler : supprimer ce bloc.
-   ========================================================================== */
-main > section {
-  border-radius: clamp(14px, 2vw, 26px);
-}
-
-.hero {
-  border-radius: clamp(14px, 2vw, 26px) clamp(14px, 2vw, 26px) 0 0;
-}
