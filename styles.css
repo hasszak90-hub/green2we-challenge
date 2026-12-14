@@ -1070,11 +1070,20 @@ address {
 
 .about__figure {
   position: relative;
-  min-height: 420px;
+  /* même cadre 16:10 que les images des cartes de domaines */
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
+}
+
+.about__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* remplit le cadre comme les images de cartes (recadrage visuel uniquement) */
+  object-fit: cover;
 }
 
 .about__figure > img {
