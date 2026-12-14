@@ -1066,12 +1066,14 @@ address {
 .about__media {
   grid-column: 1 / span 5;
   margin: 0;
+  /* l'image prend la hauteur du bloc de texte (le texte reste centré) */
+  align-self: stretch;
 }
 
 .about__figure {
   position: relative;
-  /* même cadre 16:10 que les images des cartes de domaines */
-  aspect-ratio: 16 / 10;
+  /* hauteur alignée sur le bloc de texte : la photo retrouve sa surface */
+  height: 100%;
   overflow: hidden;
   background: var(--bg);
   border: 1px solid var(--line);
