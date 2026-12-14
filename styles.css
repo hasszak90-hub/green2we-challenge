@@ -3140,9 +3140,13 @@ body {
 
 @media (max-width: 980px) {
   .site-header {
-    /* collée au bord haut : plus d'espace au-dessus */
+    /* TEST : barre pleine largeur, collée aux bords (style Mastercard) */
     top: 0;
-    width: calc(100% - 16px);
+    width: 100%;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: 0 4px 20px rgba(3, 20, 60, 0.12);
   }
 
   body {
