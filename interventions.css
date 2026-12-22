@@ -286,3 +286,19 @@
   margin-top: 0;
 }
 
+.domain__lead {
+  margin: 10px 0 0;
+  max-width: 60ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.domain__subtitle {
+  margin: -8px 0 16px;
+  max-width: 60ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+
