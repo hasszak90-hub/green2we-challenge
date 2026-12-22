@@ -363,3 +363,26 @@
   border-color: var(--blue-100);
 }
 
+/* Sommaire des pôles — collant sur mobile */
+@media (max-width: 720px) {
+  .pole-nav {
+    position: sticky;
+    top: 76px;
+    z-index: 20;
+    background: var(--white);
+    padding: 8px 0;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 16px -14px rgba(15, 23, 42, 0.35);
+  }
+
+  .pole-nav a {
+    font-size: 0.8125rem;
+    padding: 8px 12px;
+  }
+
+  #pole-energie,
+  #pole-management {
+    scroll-margin-top: 32px;
+  }
+}
+
