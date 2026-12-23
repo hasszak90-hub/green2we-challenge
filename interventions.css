@@ -277,6 +277,9 @@
   font-family: var(--font-head);
   font-size: 1.25rem;
   font-weight: 700;
+  font-variation-settings: "wght" 700;
+  line-height: 1.65;
+  letter-spacing: -0.02em;
   color: var(--blue-900);
   padding-bottom: 8px;
   border-bottom: 2px solid var(--blue-100);
@@ -307,7 +310,8 @@
    ========================================================================== */
 .formations-page {
   max-width: 1040px;
-  padding-block: var(--section);
+  padding-top: clamp(20px, 3vw, 32px);
+  padding-bottom: var(--section);
 }
 
 .domain__teaser {
@@ -386,3 +390,7 @@
   }
 }
 
+/* Plus d'air au-dessus du bouton retour sur la page Formations */
+.page-formations .page-hero {
+  padding-top: clamp(72px, 8vw, 104px);
+}
