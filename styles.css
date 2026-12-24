@@ -3193,8 +3193,20 @@ body {
 /* Mobile : le paragraphe du hero reste compact */
 @media (max-width: 560px) {
   .hero__lead {
-    font-size: 1rem;
-    line-height: 1.55;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    margin-bottom: 24px;
+  }
+}
+
+/* Mobile / tablette : mots-clés plus contrastés et espace badge-H1 réduit */
+@media (max-width: 980px) {
+  .hero__lead strong {
+    color: var(--blue-900);
+  }
+
+  .hero__badge-top {
+    margin-bottom: 16px;
   }
 }
 
