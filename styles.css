@@ -869,6 +869,12 @@ address {
   text-wrap: pretty;
 }
 
+/* Mots-clés du hero : même couleur que le paragraphe, graisse renforcée */
+.hero__lead strong {
+  color: inherit;
+  font-weight: 700;
+}
+
 .hero__actions {
   display: flex;
   flex-wrap: wrap;
@@ -3183,3 +3189,12 @@ body {
     object-fit: cover;
   }
 }
+
+/* Mobile : le paragraphe du hero reste compact */
+@media (max-width: 560px) {
+  .hero__lead {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+}
+
