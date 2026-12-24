@@ -3063,9 +3063,14 @@ body.menu-open {
 }
 
 /* Badge : pastille claire de référence (identique à .about__badge-top) */
-.process-teaser__box .eyebrow::before {
-  width: 24px;
+/* Trait symétrique de chaque côté : le libellé est centré dans la pastille */
+.process-teaser__box .eyebrow::before,
+.process-teaser__box .eyebrow::after {
+  content: "";
+  flex: none;
+  width: clamp(14px, 4.5vw, 24px);
   height: 2px;
+  border-radius: 2px;
   background: #4ade80;
 }
 
@@ -3073,11 +3078,12 @@ body.menu-open {
 .process-teaser__box .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  /* taille fluide : la pastille doit tenir dans le contenu sur mobile (320-480 px) */
+  gap: clamp(5px, 1.8vw, 12px);
   margin: 0;
-  padding: 11px 26px;
+  padding: clamp(8px, 2.2vw, 11px) clamp(10px, 4vw, 26px);
   font-family: var(--font-head);
-  font-size: 1.125rem;
+  font-size: clamp(0.75rem, 3.7vw, 1.125rem);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
