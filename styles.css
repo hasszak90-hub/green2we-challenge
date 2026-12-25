@@ -3238,3 +3238,30 @@ body {
   }
 }
 
+/* Mobile : carte « Notre valeur ajoutée » plus large et plus lisible */
+@media (max-width: 560px) {
+  .expertise__card {
+    padding: 24px 20px;
+  }
+
+  .expertise__card .eyebrow {
+    font-size: 0.8125rem;
+    padding: 7px 14px;
+    gap: 8px;
+  }
+
+  .expertise__card .eyebrow::before {
+    width: 16px;
+  }
+
+  .expertise__card h2 {
+    font-size: clamp(1.6rem, 7.8vw, 2.2rem);
+  }
+
+  .expertise__lead {
+    font-size: 1rem;
+    line-height: 1.65;
+    text-align: left;
+  }
+}
+
