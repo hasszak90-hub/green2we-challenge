@@ -3210,3 +3210,11 @@ body {
   }
 }
 
+/* Desktop / grands mobiles : le groupe « en/in + domaines » reste sur une seule ligne */
+@media (min-width: 400px) {
+  .hero__keep,
+  .hero__lead strong {
+    white-space: nowrap;
+  }
+}
+
