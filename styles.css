@@ -2297,6 +2297,13 @@ body.menu-open {
   }
 }
 
+/* Retour en haut : respect de la zone sûre en bas sur mobile */
+@media (max-width: 980px) {
+  .back-to-top {
+    bottom: calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
 /* ==========================================================================
    LIEN RETOUR ACCUEIL (pages internes)
    ========================================================================== */
