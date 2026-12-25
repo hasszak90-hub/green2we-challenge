@@ -3242,6 +3242,7 @@ body {
 @media (max-width: 560px) {
   .expertise__card {
     padding: 24px 20px;
+    text-align: left;
   }
 
   .expertise__card .eyebrow {
