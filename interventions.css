@@ -230,8 +230,9 @@
 
   .interventions-nav a {
     padding: 10px 16px;
-    background: var(--white);
+    background: var(--blue-50);
     border: 1px solid var(--line);
+    color: var(--blue-900);
   }
 
   .interventions-nav a:hover {
