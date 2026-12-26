@@ -91,14 +91,33 @@
     link.addEventListener('click', closeMenu);
   });
 
-  document.querySelectorAll('.mobile-accordion').forEach(function (accordion) {
+  var accordions = Array.prototype.slice.call(
+    document.querySelectorAll('.mobile-accordion')
+  );
+
+  accordions.forEach(function (accordion) {
     var toggle = accordion.querySelector('.mobile-accordion__btn');
     if (!toggle) {
       return;
     }
+
     toggle.addEventListener('click', function () {
-      var active = accordion.classList.toggle('is-active');
-      toggle.setAttribute('aria-expanded', active ? 'true' : 'false');
+      var wasOpen = accordion.classList.contains('is-active');
+
+      // Un seul accordéon ouvert : on ferme les autres
+      accordions.forEach(function (other) {
+        if (other === accordion) {
+          return;
+        }
+        other.classList.remove('is-active');
+        var otherToggle = other.querySelector('.mobile-accordion__btn');
+        if (otherToggle) {
+          otherToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      accordion.classList.toggle('is-active', !wasOpen);
+      toggle.setAttribute('aria-expanded', wasOpen ? 'false' : 'true');
     });
   });
 
