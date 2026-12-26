@@ -2111,6 +2111,7 @@ address {
   height: 100vh;
   height: 100dvh;
   padding: 20px;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
   background: var(--white);
   box-shadow: -12px 0 40px rgba(2, 12, 40, 0.25);
   transform: translateX(100%);
@@ -2219,6 +2220,7 @@ address {
 .mobile-menu__cta {
   width: 100%;
   margin-top: 20px;
+  margin-bottom: 16px;
 }
 
 body.menu-open {
