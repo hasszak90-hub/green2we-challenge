@@ -213,13 +213,14 @@
    ========================================================================== */
 @media (max-width: 1080px) {
   .interventions-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     padding-inline: clamp(20px, 4vw, 32px);
   }
 
   .interventions-nav {
     position: static;
+    min-width: 0;
   }
 
   .interventions-nav__list {
