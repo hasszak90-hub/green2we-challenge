@@ -507,8 +507,8 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 14px;
-    background: var(--white);
-    border: 1px solid var(--line);
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
     border-radius: 10px;
     color: var(--blue-900);
     font-family: var(--font-body);
@@ -528,7 +528,7 @@
     font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--ink-3);
+    color: var(--blue-900);
   }
 
   .interventions-nav__toggle-current {
