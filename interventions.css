@@ -395,3 +395,63 @@
 .page-formations .page-hero {
   padding-top: clamp(72px, 8vw, 104px);
 }
+
+/* ==========================================================================
+   SIDEBAR DESKTOP : carte de navigation (le mobile reste en chips)
+   ========================================================================== */
+.interventions-nav__title,
+.interventions-nav__cta {
+  display: none;
+}
+
+@media (min-width: 1081px) {
+  .interventions-nav {
+    padding: 18px 14px;
+    background: var(--blue-50);
+    border: 1px solid var(--blue-100);
+    border-radius: var(--radius-card);
+    box-shadow: 0 18px 40px -32px rgba(30, 58, 138, 0.35);
+  }
+
+  .interventions-nav__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-family: var(--font-head);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue-900);
+  }
+
+  .interventions-nav__title::before {
+    content: "";
+    flex: none;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--green-500);
+  }
+
+  .interventions-nav a {
+    border: 1px solid transparent;
+    color: var(--blue-900);
+    font-weight: 600;
+    transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+  }
+
+  .interventions-nav a:hover,
+  .interventions-nav a:focus-visible {
+    background: var(--white);
+    border-color: var(--blue-100);
+  }
+
+  .interventions-nav__cta {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 14px;
+  }
+}
+
