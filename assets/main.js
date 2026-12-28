@@ -336,7 +336,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   var links = Array.prototype.slice.call(
-    list.querySelectorAll('a[href^="#domaine-"]')
+    list.querySelectorAll('a[href]')
   );
   if (!links.length) {
     return;
@@ -354,7 +354,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function activate(id) {
     var active = null;
     links.forEach(function (link) {
-      var isActive = link.getAttribute('href') === '#' + id;
+      var isActive = link.getAttribute('href') === '#' + id ||
+        link.getAttribute('data-domain') === id;
       link.classList.toggle('is-active', isActive);
       if (isActive) {
         link.setAttribute('aria-current', 'location');
