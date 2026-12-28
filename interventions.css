@@ -455,3 +455,27 @@
   }
 }
 
+/* Sommaire des pôles — desktop : badges de même largeur + barre collante */
+@media (min-width: 981px) {
+  .pole-nav {
+    position: sticky;
+    top: 104px;
+    z-index: 20;
+    flex-wrap: nowrap;
+    padding: 10px 0;
+    background: var(--white);
+    box-shadow: 0 8px 16px -14px rgba(15, 23, 42, 0.35);
+  }
+
+  .pole-nav a {
+    flex: 0 1 425px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  #pole-energie,
+  #pole-management {
+    scroll-margin-top: 176px;
+  }
+}
+
