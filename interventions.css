@@ -479,3 +479,45 @@
   }
 }
 
+/* ==========================================================================
+   NAVIGATION DES DOMAINES — mobile : barre collante horizontale
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .interventions-nav .interventions-nav__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 980px) {
+  .interventions-nav {
+    position: sticky;
+    top: 76px;
+    z-index: 20;
+    padding: 8px 0;
+    background: var(--white);
+    box-shadow: 0 8px 16px -14px rgba(15, 23, 42, 0.35);
+  }
+
+  .interventions-nav__list {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 8px;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .interventions-nav__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .interventions-nav a {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .domain {
+    scroll-margin-top: 32px; /* 110px global + 32 = 142px sous header + barre */
+  }
+}
+
