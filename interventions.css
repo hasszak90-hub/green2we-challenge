@@ -475,7 +475,7 @@
 
   #pole-energie,
   #pole-management {
-    scroll-margin-top: 176px;
+    scroll-margin-top: 66px; /* 110px global + 66 = 176px sous le header + la barre sticky */
   }
 }
 
