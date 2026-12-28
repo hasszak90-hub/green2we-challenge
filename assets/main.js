@@ -320,30 +320,35 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 
-/* --- 8. Sommaire mobile Interventions : centrer la puce active -------------- */
+/* --- 8. Sommaire mobile Interventions : sélecteur de domaine ---------------- */
 (function () {
-  var nav = document.querySelector('.interventions-nav__list');
-  if (!nav) {
+  var root = document.querySelector('.interventions-nav');
+  if (!root) {
+    return;
+  }
+
+  var toggle = root.querySelector('.interventions-nav__toggle');
+  var panel = root.querySelector('nav');
+  var list = root.querySelector('.interventions-nav__list');
+  var current = root.querySelector('.interventions-nav__toggle-current');
+  if (!toggle || !panel || !list) {
     return;
   }
 
   var links = Array.prototype.slice.call(
-    nav.querySelectorAll('a[href^="#domaine-"]')
+    list.querySelectorAll('a[href^="#domaine-"]')
   );
   if (!links.length) {
     return;
   }
 
-  function reveal(link) {
-    // Sur desktop, la liste est verticale : rien à faire horizontalement.
-    if (nav.scrollWidth <= nav.clientWidth) {
-      return;
-    }
-    var navRect = nav.getBoundingClientRect();
-    var linkRect = link.getBoundingClientRect();
-    var left = nav.scrollLeft + (linkRect.left - navRect.left) -
-      (nav.clientWidth - linkRect.width) / 2;
-    nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll('.interventions-content .domain[id]')
+  );
+
+  function setOpen(open) {
+    root.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   function activate(id) {
@@ -358,10 +363,41 @@ document.addEventListener('DOMContentLoaded', function () {
         link.removeAttribute('aria-current');
       }
     });
-    if (active) {
-      reveal(active);
+    if (active && current) {
+      current.textContent = active.textContent.trim();
     }
   }
+
+  function activateFromHash() {
+    if (window.location.hash) {
+      activate(window.location.hash.slice(1));
+    }
+  }
+
+  function updateFromScroll() {
+    if (!sections.length) {
+      return;
+    }
+    var activeSection = sections[0];
+    sections.forEach(function (section) {
+      if (section.getBoundingClientRect().top <= 160) {
+        activeSection = section;
+      }
+    });
+    activate(activeSection.id);
+  }
+
+  toggle.addEventListener('click', function () {
+    setOpen(!root.classList.contains('is-open'));
+  });
+
+  panel.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest || !target.closest('a')) {
+      return;
+    }
+    setOpen(false);
+  });
 
   document.addEventListener('click', function (event) {
     var target = event.target;
@@ -369,24 +405,47 @@ document.addEventListener('DOMContentLoaded', function () {
       return;
     }
     var link = target.closest('a[href^="#domaine-"]');
-    if (!link) {
-      return;
+    if (link) {
+      activate(link.getAttribute('href').slice(1));
     }
-    activate(link.getAttribute('href').slice(1));
+    if (root.classList.contains('is-open') && !root.contains(target)) {
+      setOpen(false);
+    }
   });
 
-  function fromHash() {
-    if (window.location.hash) {
-      activate(window.location.hash.slice(1));
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape' || !root.classList.contains('is-open')) {
+      return;
     }
-  }
+    setOpen(false);
+    toggle.focus();
+  });
 
-  window.addEventListener('hashchange', fromHash);
+  window.addEventListener('hashchange', function () {
+    setOpen(false);
+    activateFromHash();
+  });
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) {
+      return;
+    }
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      updateFromScroll();
+      ticking = false;
+    });
+  }, { passive: true });
+
+  function init() {
+    activateFromHash();
+    updateFromScroll();
+  }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', fromHash);
+    document.addEventListener('DOMContentLoaded', init);
   } else {
-    fromHash();
+    init();
   }
 })();
-

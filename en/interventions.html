@@ -197,7 +197,14 @@
 
     <div class="wrap interventions-layout">
       <aside class="interventions-nav">
-        <nav aria-label="Areas of expertise">
+        <button type="button" class="interventions-nav__toggle" aria-expanded="false" aria-controls="interventions-nav-panel">
+          <span class="interventions-nav__toggle-label">Areas</span>
+          <span class="interventions-nav__toggle-current">Environment &amp; Waste</span>
+          <svg class="interventions-nav__chevron" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false">
+            <path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <nav id="interventions-nav-panel" aria-label="Areas of expertise">
           <p class="interventions-nav__title">Areas of expertise</p>
           <ul class="interventions-nav__list">
             <li><a href="#domaine-1">Environment &amp; Waste</a></li>
