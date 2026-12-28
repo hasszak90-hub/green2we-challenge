@@ -1354,6 +1354,10 @@ address {
   font-weight: 700;
 }
 
+.logo-marquee__keep {
+  white-space: nowrap;
+}
+
 .references__badge-top {
   display: inline-flex;
   align-items: center;
