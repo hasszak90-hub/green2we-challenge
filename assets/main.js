@@ -319,3 +319,74 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 })();
+
+/* --- 8. Sommaire mobile Interventions : centrer la puce active -------------- */
+(function () {
+  var nav = document.querySelector('.interventions-nav__list');
+  if (!nav) {
+    return;
+  }
+
+  var links = Array.prototype.slice.call(
+    nav.querySelectorAll('a[href^="#domaine-"]')
+  );
+  if (!links.length) {
+    return;
+  }
+
+  function reveal(link) {
+    // Sur desktop, la liste est verticale : rien à faire horizontalement.
+    if (nav.scrollWidth <= nav.clientWidth) {
+      return;
+    }
+    var navRect = nav.getBoundingClientRect();
+    var linkRect = link.getBoundingClientRect();
+    var left = nav.scrollLeft + (linkRect.left - navRect.left) -
+      (nav.clientWidth - linkRect.width) / 2;
+    nav.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }
+
+  function activate(id) {
+    var active = null;
+    links.forEach(function (link) {
+      var isActive = link.getAttribute('href') === '#' + id;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'location');
+        active = link;
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+    if (active) {
+      reveal(active);
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) {
+      return;
+    }
+    var link = target.closest('a[href^="#domaine-"]');
+    if (!link) {
+      return;
+    }
+    activate(link.getAttribute('href').slice(1));
+  });
+
+  function fromHash() {
+    if (window.location.hash) {
+      activate(window.location.hash.slice(1));
+    }
+  }
+
+  window.addEventListener('hashchange', fromHash);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', fromHash);
+  } else {
+    fromHash();
+  }
+})();
+
