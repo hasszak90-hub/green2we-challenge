@@ -92,17 +92,41 @@
     }
   });
 
+  function normalizePath(path) {
+    return path
+      .replace(/\/index\.html$/, '/')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
+  }
+
   menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', function () {
+    link.addEventListener('click', function (event) {
       // Fermeture immédiate : la navigation/le scroll ne doit pas se superposer
-      // à l'animation du tiroir, et on ne remet pas le focus sur le burger
-      // (cela peut faire remonter la page avant l'ouverture de la cible).
+      // à l'animation du tiroir, et on ne remet pas le focus sur le burger.
       menu.classList.add('is-closing');
       overlay.classList.add('is-closing');
       closeMenu({ restoreFocus: false });
+
+      var targetUrl = new URL(link.href, window.location.href);
+      var plainClick = (event.button === 0 || event.button === undefined) &&
+        !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey &&
+        (!link.target || link.target === '_self');
+      var sameDocument = plainClick &&
+        targetUrl.origin === window.location.origin &&
+        normalizePath(targetUrl.pathname) === normalizePath(window.location.pathname) &&
+        targetUrl.hash.length > 1;
+
+      // Lien vers une ancre de la page courante : pas de rechargement, saut direct.
+      if (sameDocument && document.getElementById(targetUrl.hash.slice(1))) {
+        event.preventDefault();
+        document.documentElement.classList.add('is-jumping');
+        window.location.hash = targetUrl.hash;
+      }
+
       window.setTimeout(function () {
         menu.classList.remove('is-closing');
         overlay.classList.remove('is-closing');
+        document.documentElement.classList.remove('is-jumping');
       }, 350);
     });
   });

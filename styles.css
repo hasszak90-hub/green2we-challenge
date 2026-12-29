@@ -108,6 +108,10 @@ html {
   background: var(--white);
 }
 
+html.is-jumping {
+  scroll-behavior: auto;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
