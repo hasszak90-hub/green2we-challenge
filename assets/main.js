@@ -51,6 +51,8 @@
   }
 
   function openMenu() {
+    menu.classList.remove('is-closing');
+    overlay.classList.remove('is-closing');
     menu.classList.add('is-open');
     overlay.classList.add('is-open');
     menu.removeAttribute('inert');
@@ -62,17 +64,20 @@
     }
   }
 
-  function closeMenu() {
+  function closeMenu(options) {
     if (!menu.classList.contains('is-open')) {
       return;
     }
+    var restoreFocus = !options || options.restoreFocus !== false;
     menu.classList.remove('is-open');
     overlay.classList.remove('is-open');
     menu.setAttribute('inert', '');
     menu.setAttribute('aria-hidden', 'true');
     burger.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
-    burger.focus();
+    if (restoreFocus) {
+      burger.focus();
+    }
   }
 
   burger.addEventListener('click', openMenu);
@@ -88,7 +93,18 @@
   });
 
   menu.querySelectorAll('a').forEach(function (link) {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', function () {
+      // Fermeture immédiate : la navigation/le scroll ne doit pas se superposer
+      // à l'animation du tiroir, et on ne remet pas le focus sur le burger
+      // (cela peut faire remonter la page avant l'ouverture de la cible).
+      menu.classList.add('is-closing');
+      overlay.classList.add('is-closing');
+      closeMenu({ restoreFocus: false });
+      window.setTimeout(function () {
+        menu.classList.remove('is-closing');
+        overlay.classList.remove('is-closing');
+      }, 350);
+    });
   });
 
   var accordions = Array.prototype.slice.call(

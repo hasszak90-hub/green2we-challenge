@@ -2129,6 +2129,11 @@ address {
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.mobile-menu.is-closing,
+.mobile-overlay.is-closing {
+  transition: none;
+}
+
 .mobile-menu__head {
   display: flex;
   align-items: center;
