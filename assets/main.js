@@ -490,3 +490,18 @@ document.addEventListener('DOMContentLoaded', function () {
     init();
   }
 })();
+
+/* --- 9. Scroll fluide : uniquement après une interaction utilisateur --------- */
+(function () {
+  function enableSmooth() {
+    document.documentElement.classList.add('is-smooth');
+    window.removeEventListener('pointerdown', enableSmooth);
+    window.removeEventListener('touchstart', enableSmooth);
+    window.removeEventListener('keydown', enableSmooth);
+  }
+
+  window.addEventListener('pointerdown', enableSmooth, { passive: true });
+  window.addEventListener('touchstart', enableSmooth, { passive: true });
+  window.addEventListener('keydown', enableSmooth);
+})();
+

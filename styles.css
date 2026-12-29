@@ -102,10 +102,14 @@ img {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   scroll-padding-top: 110px;
   -webkit-text-size-adjust: 100%;
   background: var(--white);
+}
+
+html.is-smooth {
+  scroll-behavior: smooth;
 }
 
 html.is-jumping {
