@@ -99,6 +99,27 @@
       .replace(/\/+$/, '') || '/';
   }
 
+  function scrollToHash(targetUrl) {
+    var target = document.getElementById(targetUrl.hash.slice(1));
+    if (!target) {
+      return;
+    }
+    if (window.location.hash !== targetUrl.hash) {
+      window.location.hash = targetUrl.hash;
+      return;
+    }
+    // Même hash déjà présent : le navigateur ne bouge pas. On force le saut,
+    // en respectant le scroll-padding global et le scroll-margin de la cible.
+    window.requestAnimationFrame(function () {
+      var rootStyle = window.getComputedStyle(document.documentElement);
+      var targetStyle = window.getComputedStyle(target);
+      var offset = parseFloat(rootStyle.scrollPaddingTop) || 0;
+      var margin = parseFloat(targetStyle.scrollMarginTop) || 0;
+      var top = target.getBoundingClientRect().top + window.scrollY - offset - margin;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    });
+  }
+
   menu.querySelectorAll('a').forEach(function (link) {
     link.addEventListener('click', function (event) {
       // Fermeture immédiate : la navigation/le scroll ne doit pas se superposer
@@ -120,7 +141,7 @@
       if (sameDocument && document.getElementById(targetUrl.hash.slice(1))) {
         event.preventDefault();
         document.documentElement.classList.add('is-jumping');
-        window.location.hash = targetUrl.hash;
+        scrollToHash(targetUrl);
       }
 
       window.setTimeout(function () {
