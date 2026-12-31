@@ -2021,6 +2021,14 @@ address {
   overflow-wrap: normal;
 }
 
+@media (min-width: 981px) {
+  .contact-card[href^="mailto:"] .contact-card__sub {
+    font-size: clamp(0.8125rem, 1.2vw, 0.875rem);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+}
+
 .contact-address {
   display: flex;
   align-items: center;
