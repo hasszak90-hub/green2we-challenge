@@ -2013,6 +2013,14 @@ address {
   word-break: break-word;
 }
 
+/* Adresse e-mail : plus longue que les autres libellés de cartes */
+.contact-card[href^="mailto:"] .contact-card__sub {
+  font-size: clamp(0.875rem, 1.4vw, 0.9375rem);
+  line-height: 1.35;
+  word-break: normal;
+  overflow-wrap: normal;
+}
+
 .contact-address {
   display: flex;
   align-items: center;
