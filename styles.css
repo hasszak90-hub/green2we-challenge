@@ -3335,3 +3335,14 @@ body {
   }
 }
 
+/* Mobile : sur les cartes de contact, seul le logo déclenche le lien */
+@media (max-width: 720px) {
+  .contact-card {
+    pointer-events: none;
+  }
+
+  .contact-card__icon {
+    pointer-events: auto;
+  }
+}
+
