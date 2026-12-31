@@ -526,3 +526,69 @@ document.addEventListener('DOMContentLoaded', function () {
   window.addEventListener('keydown', enableSmooth);
 })();
 
+/* --- 10. Ancres de la page courante : forcer le scroll même si le hash existe -- */
+(function () {
+  function normalizePath(path) {
+    return path
+      .replace(/\/index\.html$/, '/')
+      .replace(/\.html$/, '')
+      .replace(/\/+$/, '') || '/';
+  }
+
+  function scrollToHash(hash) {
+    var target = document.getElementById(hash.slice(1));
+    if (!target) {
+      return;
+    }
+    if (window.location.hash !== hash) {
+      window.location.hash = hash;
+      return;
+    }
+    // Le fragment est déjà dans l'URL : le navigateur ne re-scrolle pas.
+    window.requestAnimationFrame(function () {
+      var rootStyle = window.getComputedStyle(document.documentElement);
+      var targetStyle = window.getComputedStyle(target);
+      var offset = parseFloat(rootStyle.scrollPaddingTop) || 0;
+      var margin = parseFloat(targetStyle.scrollMarginTop) || 0;
+      var top = target.getBoundingClientRect().top + window.scrollY - offset - margin;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    });
+  }
+
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented) {
+      return;
+    }
+    var target = event.target;
+    if (!target || !target.closest) {
+      return;
+    }
+    var link = target.closest('a[href]');
+    if (!link || link.closest('#mobile-menu')) {
+      return;
+    }
+    if (link.target && link.target !== '_self') {
+      return;
+    }
+    if (link.hasAttribute('download')) {
+      return;
+    }
+    var plainClick = (event.button === 0 || event.button === undefined) &&
+      !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    if (!plainClick) {
+      return;
+    }
+
+    var linkUrl = new URL(link.href, window.location.href);
+    var sameDocument = linkUrl.origin === window.location.origin &&
+      normalizePath(linkUrl.pathname) === normalizePath(window.location.pathname) &&
+      linkUrl.hash.length > 1;
+    if (!sameDocument || !document.getElementById(linkUrl.hash.slice(1))) {
+      return;
+    }
+
+    event.preventDefault();
+    scrollToHash(linkUrl.hash);
+  });
+})();
+
